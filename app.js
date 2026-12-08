@@ -1,6 +1,5 @@
 /* =========================================================================
-   P6 en Obra — Lógica de página (ScrollCraft fluido + Hotmart + Auditoría F9)
-   Scroll 100 % nativo sin pinning ni secuestro de desplazamiento.
+   P6 en Obra — Lógica de página (ScrollCraft completo + Hotmart + F9 3 pasos)
    ========================================================================= */
 (function () {
   "use strict";
@@ -25,9 +24,7 @@
 
     document.querySelectorAll("[data-p6-link]").forEach(function (el) {
       const key = el.getAttribute("data-p6-link");
-      if (links[key]) {
-        el.setAttribute("href", links[key]);
-      }
+      if (links[key]) el.setAttribute("href", links[key]);
     });
 
     const texts = {
@@ -64,7 +61,7 @@
     }
   }
 
-  /* 2. Montar ScrollCraft (primitivas fluidas: flow, data-sc-in, count, tilt, magnet, progress) */
+  /* 2. Montar el motor ScrollCraft */
   function initScrollCraft() {
     if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
       window.ScrollCraft.mount(document);
@@ -73,98 +70,138 @@
     return false;
   }
 
-  /* Fallback de barra superior si ScrollCraft no está disponible */
-  function initReadProgressFallback() {
-    const bar = document.querySelector("[data-sc-progress]");
-    if (!bar) return;
-
-    let ticking = false;
-    function update() {
-      ticking = false;
-      const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      const ratio = Math.min(Math.max(window.scrollY / max, 0), 1);
-      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-  }
-
-  /* 3. Auditoría de Corte en Vivo (scroll-driven con --sc-p + control manual) */
+  /* 3. Signature Move — Auditoría de Corte F9 en 3 pasos claros (Scroll + Clic) */
   function initAuditSignatureMove() {
     const section = document.getElementById("metodo");
+    const stage = section && section.querySelector(".audit-stage");
     const sheet = document.getElementById("audit-sheet");
-    const btnOverride = document.getElementById("btn-override");
-    const btnRetained = document.getElementById("btn-retained");
+    const buttons = Array.from(document.querySelectorAll(".audit-step[data-step]"));
+    const modePill = document.getElementById("audit-mode-pill");
+    const fsBadge = document.getElementById("gantt-fs-badge");
+    const barRem = document.getElementById("bar-pruebas-rem");
+    const metricKicker = document.getElementById("audit-metric-kicker");
     const metricVal = document.getElementById("audit-finish-day");
     const metricSub = document.getElementById("audit-finish-note");
-    const barLabel = document.getElementById("bar-pruebas-label");
+    const progressFill = document.getElementById("audit-progress-fill");
     const hint = document.getElementById("audit-scroll-hint");
 
-    if (!section || !sheet || !btnOverride || !btnRetained) return;
+    if (!section || !sheet || buttons.length === 0) return;
 
-    let manualLock = false;
-    let currentMode = "override";
-
-    function setMode(mode) {
-      if (currentMode === mode) return;
-      currentMode = mode;
-      const isReal = mode === "retained";
-      sheet.classList.toggle("is-real", isReal);
-      btnOverride.setAttribute("aria-pressed", String(!isReal));
-      btnRetained.setAttribute("aria-pressed", String(isReal));
-
-      if (isReal) {
-        metricVal.textContent = "Día 24 (+10 días reales)";
-        metricSub.textContent = "Retained Logic respeta la secuencia Fin-Inicio pendiente tras la Data Date.";
-        barLabel.textContent = "Pruebas (10 d reales)";
-      } else {
-        metricVal.textContent = "Día 14 (entrega aparente)";
-        metricSub.textContent = "Progress Override ignora el vínculo pendiente y solapa la actividad sin frentes.";
-        barLabel.textContent = "Pruebas (solape falso)";
+    const STATES = {
+      1: {
+        cls: "is-step-1",
+        pill: "PASO 1 · CORTE DÍA 4",
+        fs: "Vínculo FS · Fin Día 14",
+        bar: "10 d pendientes",
+        kicker: "ESTADO EN TERRENO · ANTES DE F9",
+        day: "¿Día 14 o Día 24?",
+        note: "Dos días de Pruebas ya se ejecutaron antes de terminar Cables. La regla que elijas en F9 define la fecha de entrega.",
+        progress: "33.33%",
+        progressColor: "var(--amarillo)"
+      },
+      2: {
+        cls: "is-step-2",
+        pill: "PASO 2 · PROGRESS OVERRIDE",
+        fs: "Vínculo FS ignorado",
+        bar: "10 d solapados",
+        kicker: "RESULTADO CON PROGRESS OVERRIDE",
+        day: "Día 14 · Entrega maquillada",
+        note: "P6 ignora que Cables aún no termina y programa los 10 d de Pruebas en paralelo, escondiendo el atraso.",
+        progress: "66.66%",
+        progressColor: "var(--amarillo)"
+      },
+      3: {
+        cls: "is-step-3",
+        pill: "PASO 3 · RETAINED LOGIC",
+        fs: "Vínculo FS activo · Día 14",
+        bar: "10 d (D14 → D24)",
+        kicker: "RESULTADO REAL CON RETAINED LOGIC",
+        day: "Día 24 · +10 días de atraso real",
+        note: "P6 respeta la secuencia Fin-Inicio: Pruebas espera a que Cables termine el Día 14 y la entrega salta al Día 24.",
+        progress: "100%",
+        progressColor: "var(--rojo)"
       }
+    };
+
+    let currentStep = 0;
+    let manualLock = false;
+
+    function applyStep(stepNum) {
+      const n = Number(stepNum);
+      if (!STATES[n] || currentStep === n) return;
+      currentStep = n;
+      const st = STATES[n];
+
+      sheet.classList.remove("is-step-1", "is-step-2", "is-step-3");
+      sheet.classList.add(st.cls);
+
+      if (stage) stage.setAttribute("data-sc-verify-state", "step-" + n);
+      if (modePill) modePill.textContent = st.pill;
+      if (fsBadge) fsBadge.textContent = st.fs;
+      if (barRem) barRem.textContent = st.bar;
+      if (metricKicker) metricKicker.textContent = st.kicker;
+      if (metricVal) metricVal.textContent = st.day;
+      if (metricSub) metricSub.textContent = st.note;
+      if (progressFill) {
+        progressFill.style.width = st.progress;
+        progressFill.style.backgroundColor = st.progressColor;
+      }
+
+      buttons.forEach(function (btn) {
+        const active = Number(btn.getAttribute("data-step")) === n;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
     }
 
-    btnOverride.addEventListener("click", function () {
-      manualLock = true;
-      if (hint) hint.textContent = "Modo manual activo: compara ambos criterios cuando quieras.";
-      setMode("override");
-    });
-
-    btnRetained.addEventListener("click", function () {
-      manualLock = true;
-      if (hint) hint.textContent = "Modo manual activo: compara ambos criterios cuando quieras.";
-      setMode("retained");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetStep = Number(btn.getAttribute("data-step"));
+        manualLock = true;
+        applyStep(targetStep);
+        if (hint) {
+          hint.textContent = "Paso " + targetStep + " seleccionado manualmente · haz clic en otro paso para comparar.";
+        }
+      });
     });
 
     if (reducedMotion) {
-      setMode("retained");
+      applyStep(3);
       return;
     }
+
+    applyStep(1);
 
     let ticking = false;
     function syncFromScroll() {
       ticking = false;
-      if (manualLock) return;
-      const rawP = parseFloat(section.style.getPropertyValue("--sc-p"));
-      let p = rawP;
-      if (isNaN(p)) {
-        const rect = section.getBoundingClientRect();
-        const vh = window.innerHeight || 1;
-        p = Math.min(Math.max((vh - rect.top) / (rect.height + vh), 0), 1);
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+
+      /* Si el visitante sale del bloque, devolvemos el control fluido al scroll */
+      if (rect.bottom < 0 || rect.top > vh) {
+        manualLock = false;
+        if (hint) {
+          hint.textContent = "Desplaza para avanzar los 3 pasos automáticamente o selecciona cualquiera con un clic.";
+        }
       }
-      if (p >= 0.42) {
-        setMode("retained");
-      } else if (p <= 0.28) {
-        setMode("override");
+      if (manualLock) return;
+
+      const isPinnedDesktop = window.innerWidth > 960 && window.innerHeight > 640;
+      let p;
+      if (isPinnedDesktop) {
+        const rawP = parseFloat(section.style.getPropertyValue("--sc-p"));
+        p = isNaN(rawP) ? 0 : rawP;
+      } else {
+        p = Math.min(Math.max((vh * 0.72 - rect.top) / Math.max(rect.height, 1), 0), 1);
+      }
+
+      if (p < 0.30) {
+        applyStep(1);
+      } else if (p < 0.64) {
+        applyStep(2);
+      } else {
+        applyStep(3);
       }
     }
 
@@ -174,40 +211,20 @@
         requestAnimationFrame(syncFromScroll);
       }
     }, { passive: true });
+    window.addEventListener("resize", syncFromScroll, { passive: true });
     syncFromScroll();
   }
 
-  /* 4. Profundidad sutil en el Hero + escalímetro móvil en puente de mesa */
-  function initHeroAndRulerDepth() {
+  /* 4. Escalímetro móvil en puente de mesa */
+  function initDeskBridgeRuler() {
     if (reducedMotion) return;
-    const hero = document.querySelector(".hero-act");
-    const bgPlane = hero && hero.querySelector(".hero-plane-bg");
-    const gridPlane = hero && hero.querySelector(".hero-plane-grid");
-    const objPlane = hero && hero.querySelector(".hero-objects");
     const bridge = document.querySelector(".desk-bridge");
+    if (!bridge) return;
 
     let ticking = false;
     function update() {
       ticking = false;
-
-      if (bridge) {
-        bridge.style.setProperty("--ruler-shift", (-(window.scrollY * 0.25) % 96).toFixed(1) + "px");
-      }
-
-      if (!hero || !bgPlane || !gridPlane || !objPlane) return;
-      if (window.innerWidth <= 860) {
-        bgPlane.style.transform = "";
-        gridPlane.style.transform = "";
-        objPlane.style.transform = "";
-        return;
-      }
-      const rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const scrolled = Math.max(0, -rect.top);
-      const clamped = Math.min(scrolled, rect.height);
-      bgPlane.style.transform = "translate3d(0," + (clamped * 0.22).toFixed(1) + "px,0) scale(" + (1 + clamped * 0.0001).toFixed(4) + ")";
-      gridPlane.style.transform = "translate3d(0," + (clamped * 0.12).toFixed(1) + "px,0)";
-      objPlane.style.transform = "translate3d(0," + (-clamped * 0.09).toFixed(1) + "px,0)";
+      bridge.style.setProperty("--ruler-shift", (-(window.scrollY * 0.25) % 96).toFixed(1) + "px");
     }
 
     window.addEventListener("scroll", function () {
@@ -216,7 +233,6 @@
         requestAnimationFrame(update);
       }
     }, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
     update();
   }
 
@@ -237,12 +253,12 @@
           a.classList.toggle("is-active", a.getAttribute("href") === id);
         });
       });
-    }, { rootMargin: "-30% 0px -55% 0px" });
+    }, { rootMargin: "-25% 0px -60% 0px" });
 
     targets.forEach(function (t) { obs.observe(t); });
   }
 
-  /* 6. Red de seguridad para entradas y contadores ScrollCraft (jamás dejar 0 o invisible) */
+  /* 6. Red de seguridad para entradas y contadores (jamás dejar invisible o en 0) */
   function initRevealSafetyNet() {
     const nodes = Array.from(document.querySelectorAll("[data-sc-in]"));
     const counters = Array.from(document.querySelectorAll("[data-sc-count]"));
@@ -296,17 +312,13 @@
         const el = nodes[i];
         if (el.dataset.scRevealed === "1") continue;
         const r = el.getBoundingClientRect();
-        if (r.top <= thresholdY) {
-          revealNode(el, r.bottom < 0);
-        }
+        if (r.top <= thresholdY) revealNode(el, r.bottom < 0);
       }
       for (let j = 0; j < counters.length; j++) {
         const c = counters[j];
         if (c.dataset.scCountSafe === "1") continue;
         const rc = c.getBoundingClientRect();
-        if (rc.top <= thresholdY) {
-          ensureCounter(c, rc.bottom < 0);
-        }
+        if (rc.top <= thresholdY) ensureCounter(c, rc.bottom < 0);
       }
     }
 
@@ -321,16 +333,15 @@
     window.addEventListener("resize", onScroll, { passive: true });
     window.addEventListener("hashchange", function () { setTimeout(scan, 60); });
     scan();
-    setTimeout(scan, 150);
+    setTimeout(scan, 160);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     applyHotmartConfig();
-    const scReady = initScrollCraft();
-    if (!scReady) initReadProgressFallback();
+    initScrollCraft();
     initRevealSafetyNet();
     initAuditSignatureMove();
-    initHeroAndRulerDepth();
+    initDeskBridgeRuler();
     initNavHighlight();
   });
 })();

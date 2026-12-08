@@ -9,11 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="engine/scrollcraft.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <span data-sc-progress aria-hidden="true"></span>
+<div class="sc-grain" aria-hidden="true"></div>
 
 <header class="dossier-nav">
   <a class="brand-mark" href="#inicio" aria-label="Inicio Primavera P6 en Obra">
@@ -39,14 +41,15 @@
 <main id="inicio">
 
   <!-- ===================================================================
-       ACTO 1: HERO DIMENSIONAL HÍBRIDO (Obra al atardecer + Portadas P6)
+       ACTO 1: HERO DIMENSIONAL MULTI-PLANO (Parallax + Spotlight)
        =================================================================== -->
-  <section class="hero-act" aria-labelledby="hero-heading">
-    <div class="hero-plane-bg" aria-hidden="true">
+  <section class="hero-act" aria-labelledby="hero-heading" data-sc-act="flow" data-sc-spotlight>
+    <div class="hero-plane-bg" data-sc-parallax="-1.1" aria-hidden="true">
       <img src="assets/hero-site-bg.webp" alt="" width="1600" height="896" fetchpriority="high">
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-plane-grid" aria-hidden="true"></div>
+    <div class="hero-plane-grid" data-sc-parallax="-0.55" aria-hidden="true"></div>
+    <div class="hero-floor-fade" aria-hidden="true"></div>
 
     <div class="hero-inner">
       <div class="hero-copy">
@@ -65,83 +68,150 @@
       </div>
 
       <div class="hero-objects">
-        <div class="sc-tilt-wrap hero-book-wrap" data-sc-tilt="5">
-          <figure class="hero-book-card">
-            <img src="assets/portada-libro.webp" alt="Portada del libro Primavera P6 en Obra Edición Profesional" width="520" height="720">
-          </figure>
+        <div class="hero-depth-book" data-sc-parallax="-0.25">
+          <div class="sc-tilt-wrap hero-book-wrap" data-sc-tilt="5">
+            <figure class="hero-book-card">
+              <img src="assets/portada-libro.webp" alt="Portada del libro Primavera P6 en Obra Edición Profesional" width="520" height="720">
+            </figure>
+          </div>
         </div>
-        <div class="sc-tilt-wrap hero-guide-wrap" data-sc-tilt="6">
-          <figure class="hero-guide-card">
-            <img src="assets/portada-ruta-cero.webp" alt="Portada de la guía gratuita Ruta Cero Primavera P6 en Obra" width="360" height="500">
-            <span>100 % GRATIS · 21 PÁG.</span>
-          </figure>
+        <div class="hero-depth-guide" data-sc-parallax="0.38">
+          <div class="sc-tilt-wrap hero-guide-wrap" data-sc-tilt="6">
+            <figure class="hero-guide-card">
+              <img src="assets/portada-ruta-cero.webp" alt="Portada de la guía gratuita Ruta Cero Primavera P6 en Obra" width="360" height="500">
+              <span>100 % GRATIS · 21 PÁG.</span>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Puente táctil hacia la mesa de corte verde -->
+  <!-- Respiración breve y escalímetro físico hacia la mesa verde -->
   <div class="desk-bridge" aria-hidden="true">
     <span class="desk-bridge__label">MESA DE CONTROL · CRITERIO DE TERRENO</span>
   </div>
 
   <!-- ===================================================================
-       ACTO 2: PICO EMOCIONAL + SIGNATURE MOVE (Auditoría de Corte en Vivo)
+       ACTO 2: PICO EMOCIONAL + SIGNATURE MOVE (Pin 3 pasos: Auditoría F9)
        =================================================================== -->
-  <section id="metodo" class="audit-act tapete-grid" data-sc-act="flow">
-    <div class="audit-stage">
+  <section id="metodo" class="audit-act tapete-grid" data-sc-act="pin" data-sc-span="2.6" data-sc-dwell="0.22">
+    <div class="sc-stage audit-stage" data-sc-stage data-sc-verify-state="step-1">
       <div class="audit-grid">
-        <div class="audit-copy" data-sc-in>
-          <p class="etiqueta-mono" style="color:var(--amarillo);">SIMULADOR F9 · DESPLAZA O CAMBIA EL MODO</p>
+        <div class="audit-copy">
+          <p class="etiqueta-mono audit-kicker">EJEMPLO RESUELTO · CAP. 19 · PRUEBA EL CORTE F9</p>
           <h2>Mismo cronograma. Un clic mueve la entrega 10 días.</h2>
-          <p>Cuando en terreno una actividad parte fuera de secuencia, Primavera P6 te obliga a elegir una regla de cálculo. Si dejas <strong>Progress Override</strong> activo, la barra se solapa en pantalla y te maquilla la fecha de entrega. Con <strong>Retained Logic</strong> aparece el atraso real antes de entrar al comité.</p>
-          <div class="audit-controls" role="group" aria-label="Cambiar modo de cálculo en P6">
-            <button id="btn-override" class="audit-toggle" type="button" aria-pressed="true">Progress Override</button>
-            <button id="btn-retained" class="audit-toggle" type="button" aria-pressed="false">Retained Logic</button>
+          <p class="audit-lead">En terreno, una cuadrilla adelantó <strong>Pruebas eléctricas</strong> antes de terminar <strong>Tendido de cables</strong>. Al presionar <strong>F9</strong>, Primavera P6 te pide elegir una regla. Baja o haz clic en cada paso:</p>
+
+          <div class="audit-steps" role="tablist" aria-label="Pasos de la auditoría de corte F9">
+            <button id="step-btn-1" class="audit-step is-active" type="button" role="tab" aria-selected="true" data-step="1">
+              <span class="audit-step__num">01</span>
+              <span class="audit-step__body">
+                <strong>Terreno · Corte Día 4</strong>
+                <span>Cables sigue en curso (faltan 10 d), pero Pruebas ya partió 2 d fuera de secuencia.</span>
+              </span>
+            </button>
+
+            <button id="step-btn-2" class="audit-step" type="button" role="tab" aria-selected="false" data-step="2">
+              <span class="audit-step__num">02</span>
+              <span class="audit-step__body">
+                <strong>Progress Override → Día 14 (maquillado)</strong>
+                <span>P6 ignora el vínculo Fin-Inicio (FS) y solapa Pruebas encima de Cables sin terminar.</span>
+              </span>
+            </button>
+
+            <button id="step-btn-3" class="audit-step" type="button" role="tab" aria-selected="false" data-step="3">
+              <span class="audit-step__num">03</span>
+              <span class="audit-step__body">
+                <strong>Retained Logic → Día 24 (+10 d reales)</strong>
+                <span>P6 respeta el vínculo FS: Pruebas espera al Día 14 y destapa el atraso real antes del comité.</span>
+              </span>
+            </button>
           </div>
-          <p class="audit-scroll-hint" id="audit-scroll-hint">Al bajar por esta sección se activa el corte F9 automáticamente; también puedes alternar con un clic.</p>
+
+          <div class="audit-progress-bar" aria-hidden="true">
+            <span id="audit-progress-fill" class="audit-progress-bar__fill"></span>
+          </div>
+          <p class="audit-scroll-hint" id="audit-scroll-hint">Desplaza para avanzar los 3 pasos automáticamente o selecciona cualquiera con un clic.</p>
         </div>
 
-        <div id="audit-sheet" class="hoja audit-sheet" aria-live="polite" data-sc-in>
+        <div id="audit-sheet" class="hoja audit-sheet is-step-1" aria-live="polite">
           <div class="audit-sheet__head">
-            <h3 class="audit-sheet__title">Auditoría de corte · F9</h3>
-            <span class="audit-sheet__source">Ejemplo didáctico · Cap. 19</span>
+            <div>
+              <h3 class="audit-sheet__title">Auditoría de corte · F9</h3>
+              <span class="audit-sheet__source">Ejemplo didáctico · Cap. 19 · Escala real 0 a 24 días</span>
+            </div>
+            <span id="audit-mode-pill" class="audit-mode-pill">PASO 1 · CORTE DÍA 4</span>
           </div>
 
-          <div class="gantt-box">
-            <div class="gantt-scale">
-              <span>Día 0</span>
-              <span>Día 6</span>
-              <span>Día 14</span>
-              <span>Día 24</span>
-            </div>
-            <div class="gantt-datadate" aria-hidden="true"></div>
+          <div class="gantt-legend" aria-label="Leyenda del cronograma">
+            <span class="gantt-legend__item"><i class="leg-swatch leg-swatch--done"></i>Hecho</span>
+            <span class="gantt-legend__item"><i class="leg-swatch leg-swatch--rem"></i>Restante</span>
+            <span class="gantt-legend__item"><i class="leg-swatch leg-swatch--dd"></i>Data Date (Día 4)</span>
+            <span class="gantt-legend__item"><i class="leg-swatch leg-swatch--fs"></i>Vínculo FS</span>
+          </div>
 
-            <div class="gantt-row">
-              <div class="gantt-row__label">
-                <span>1. Tendido de cables (Predecesora FS)</span>
-                <span>14 días</span>
-              </div>
-              <div class="gantt-track">
-                <div class="gantt-bar gantt-bar--cables">En curso (14 d)</div>
-              </div>
+          <div class="gantt-board">
+            <!-- Escala matemática exacta sobre 24 días: 0%=0, 16.67%=4, 58.33%=14, 100%=24 -->
+            <div class="gantt-scale" aria-hidden="true">
+              <span class="gantt-tick" style="left:0%;">Día 0</span>
+              <span class="gantt-tick gantt-tick--dd" style="left:16.6667%;">Día 4</span>
+              <span class="gantt-tick" style="left:58.3333%;">Día 14</span>
+              <span class="gantt-tick gantt-tick--end" style="left:100%;">Día 24</span>
             </div>
 
-            <div class="gantt-row">
-              <div class="gantt-row__label">
-                <span>2. Pruebas eléctricas (Iniciada fuera de secuencia)</span>
-                <span>10 días</span>
+            <div class="gantt-canvas">
+              <!-- Guías verticales exactas -->
+              <span class="gantt-gridline" style="left:0%;" aria-hidden="true"></span>
+              <span class="gantt-gridline" style="left:58.3333%;" aria-hidden="true"></span>
+              <span class="gantt-gridline" style="left:100%;" aria-hidden="true"></span>
+
+              <!-- Línea azul oficial Data Date en Día 4 (16.6667%) -->
+              <div class="gantt-datadate" aria-hidden="true">
+                <span class="gantt-datadate__tag">DATA DATE · D4</span>
               </div>
-              <div class="gantt-track">
-                <div id="bar-pruebas-label" class="gantt-bar gantt-bar--pruebas">Pruebas (solape falso)</div>
+
+              <!-- Fila 1: Tendido de cables (Predecesora FS: 4d hechos + 10d restantes = fin Día 14) -->
+              <div class="gantt-row">
+                <div class="gantt-row__label">
+                  <span>1. Tendido de cables <em>(Predecesora FS)</em></span>
+                  <span>4 d hechos + 10 d rest.</span>
+                </div>
+                <div class="gantt-track">
+                  <div class="gantt-bar gantt-bar--done" style="left:0%;width:16.6667%;">4 d</div>
+                  <div class="gantt-bar gantt-bar--cables-rem" style="left:16.6667%;width:41.6667%;">Faltan 10 d</div>
+                </div>
+              </div>
+
+              <!-- Conector de vínculo Fin-Inicio (FS) en el Día 14 (58.3333%) -->
+              <div class="gantt-fs-bridge" aria-hidden="true">
+                <svg class="gantt-fs-svg" viewBox="0 0 100 28" preserveAspectRatio="none">
+                  <path class="gantt-fs-line" d="M 58.33 0 L 58.33 25" />
+                  <polygon class="gantt-fs-arrow" points="56.4,20 60.26,20 58.33,27" />
+                </svg>
+                <span id="gantt-fs-badge" class="gantt-fs-badge">Vínculo FS · Fin Día 14</span>
+              </div>
+
+              <!-- Fila 2: Pruebas eléctricas (2d adelantados D2-D4 + 10d restantes que se mueven D4-D14 -> D14-D24) -->
+              <div class="gantt-row">
+                <div class="gantt-row__label">
+                  <span>2. Pruebas eléctricas <em>(Sucesora FS · fuera de secuencia)</em></span>
+                  <span id="pruebas-dur-label">2 d adel. + 10 d rest.</span>
+                </div>
+                <div class="gantt-track">
+                  <div class="gantt-bar gantt-bar--pruebas-done" style="left:8.3333%;width:8.3333%;" title="2 días adelantados antes del corte">2 d</div>
+                  <div class="gantt-wait-zone" style="left:16.6667%;width:41.6667%;">Espera (10 d)</div>
+                  <div id="bar-pruebas-rem" class="gantt-bar gantt-bar--pruebas-rem" style="left:16.6667%;width:41.6667%;">10 d pendientes</div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="audit-verdict">
             <div class="audit-metric">
-              <strong id="audit-finish-day">Día 14 (entrega aparente)</strong>
-              <span id="audit-finish-note">Progress Override ignora el vínculo pendiente y solapa la actividad sin frentes.</span>
+              <span id="audit-metric-kicker" class="audit-metric__kicker">ESTADO EN TERRENO · ANTES DE F9</span>
+              <strong id="audit-finish-day">¿Día 14 o Día 24?</strong>
+              <span id="audit-finish-note" class="audit-metric__note">Dos días de Pruebas ya se ejecutaron antes de terminar Cables. La regla que elijas en F9 define la fecha de entrega.</span>
             </div>
             <div class="p6-timbre" aria-hidden="true">+10 DÍAS<br>OCULTOS</div>
           </div>
@@ -151,23 +221,29 @@
   </section>
 
   <!-- ===================================================================
-       ACTO 3: GUÍAS TÉCNICAS (Cuadrícula editorial 2x2, scroll nativo)
+       ACTO 3: GUÍAS TÉCNICAS (Bandeja lateral Pan de ScrollCraft en desktop)
        =================================================================== -->
-  <section id="guias" class="guides-act section-pad">
-    <div class="wrap">
-      <div class="guides-head" data-sc-in>
-        <div class="guides-lead">
+  <section id="guias" class="guides-act" data-sc-act="pan" data-sc-span="3.1">
+    <div class="sc-stage guides-stage" data-sc-stage>
+      <div class="guides-topbar">
+        <span class="guides-topbar__label">EXPEDIENTE · GUÍAS TÉCNICAS DE TERRENO (01 A 04)</span>
+        <div class="guides-topbar__meter" aria-hidden="true">
+          <span class="guides-topbar__fill"></span>
+        </div>
+        <span class="guides-topbar__hint">DESPLAZA PARA RECORRER EL RIEL →</span>
+      </div>
+
+      <div class="guides-rail" data-sc-pan="0.06">
+        <div class="guides-intro-card">
           <p class="etiqueta-mono" style="color:var(--amarillo);">RECURSOS ABIERTOS · OFICINA TÉCNICA</p>
           <h2>Guías Técnicas de terreno</h2>
           <p>Cuatro problemas que rompen cronogramas cada semana en construcción y minería, explicados con ejemplos numéricos verificables.</p>
+          <div class="guides-lead__photo">
+            <img src="assets/desk-office-photo.webp" alt="Mesa de trabajo de oficina técnica con tapete verde, escalímetro y planos" width="640" height="360">
+          </div>
         </div>
-        <div class="guides-lead__photo">
-          <img src="assets/desk-office-photo.webp" alt="Mesa de trabajo de oficina técnica con tapete verde, escalímetro y planos" width="640" height="360">
-        </div>
-      </div>
 
-      <div class="guides-grid" data-sc-in data-sc-stagger="90">
-        <article class="guide-card">
+        <article class="guide-card" style="--g-idx:1;">
           <div>
             <div class="guide-card__num">GUÍA 01 · CURVA S</div>
             <h3>Avance al 52 % no significa ir al día</h3>
@@ -179,7 +255,7 @@
           </div>
         </article>
 
-        <article class="guide-card">
+        <article class="guide-card" style="--g-idx:2;">
           <div>
             <div class="guide-card__num">GUÍA 02 · CORTE</div>
             <h3>Actualizar sin maquillar el programa</h3>
@@ -191,7 +267,7 @@
           </div>
         </article>
 
-        <article class="guide-card">
+        <article class="guide-card" style="--g-idx:3;">
           <div>
             <div class="guide-card__num">GUÍA 03 · PRODUCTIVIDAD</div>
             <h3>Control de Horas Hombre en P6 y Excel</h3>
@@ -203,7 +279,7 @@
           </div>
         </article>
 
-        <article class="guide-card">
+        <article class="guide-card" style="--g-idx:4;">
           <div>
             <div class="guide-card__num">GUÍA 04 · RECUPERACIÓN</div>
             <h3>Reprogramar con criterio operativo</h3>
@@ -214,28 +290,31 @@
             <a class="guide-card__link" href="https://payhip.com/P6enObra/blog/news/como-reprogramar-un-cronograma-atrasado-en-primavera-p6" data-p6-link="guia-04" target="_blank" rel="noopener">Leer guía</a>
           </div>
         </article>
-      </div>
 
-      <div class="guides-end-note" data-sc-in>
-        <div>
-          <h3>¿Partes desde cero en Primavera P6?</h3>
-          <p>Antes de pasar a auditoría avanzada, arma tu primer proyecto limpio con la guía gratuita Ruta Cero.</p>
+        <div class="guides-end-card" style="--g-idx:5;">
+          <div>
+            <p class="etiqueta-mono" style="color:var(--amarillo);">SIGUIENTE PASO · 100 % GRATIS</p>
+            <h3>¿Partes desde cero en Primavera P6?</h3>
+            <p>Antes de pasar a auditoría avanzada, arma tu primer proyecto limpio con la guía gratuita Ruta Cero (21 páginas, $0 USD).</p>
+          </div>
+          <a class="p6-btn p6-btn--amarillo" href="#ruta-cero" data-sc-magnet="0.16">IR A RUTA CERO GRATIS</a>
         </div>
-        <a class="p6-btn p6-btn--amarillo" href="#ruta-cero" data-sc-magnet="0.16">IR A RUTA CERO GRATIS</a>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================
-       ACTO 4: RUTA CERO GRATIS (Portada real + Hotmart Send)
+       ACTO 4: RUTA CERO GRATIS (Reveal clip-path wipe + Hotmart Send)
        =================================================================== -->
-  <section id="ruta-cero" class="section-pad tapete-grid" data-sc-act="flow">
+  <section id="ruta-cero" class="section-pad section-pad--after-pin tapete-grid" data-sc-act="flow">
     <div class="wrap rutacero-grid">
       <div class="rutacero-visual" data-sc-parallax="-0.32">
         <div class="sc-tilt-wrap" data-sc-tilt="5">
           <figure class="rutacero-cover-frame">
             <span class="rutacero-free-tag">100 % GRATIS · $0 USD</span>
-            <img src="assets/portada-ruta-cero.webp" alt="Portada de la guía gratuita Ruta Cero Primavera P6 en Obra (21 páginas)" width="540" height="756">
+            <div class="rutacero-img-mask" data-sc-reveal="up" data-sc-reveal-at="0.04 0.34">
+              <img src="assets/portada-ruta-cero.webp" alt="Portada de la guía gratuita Ruta Cero Primavera P6 en Obra (21 páginas)" width="540" height="756">
+            </div>
             <figcaption class="rutacero-caption">
               <span>DESCARGA GRATUITA · $0 USD</span>
               <span>PDF 21 PÁG. · P6-RUTA0</span>
@@ -271,7 +350,7 @@
   </section>
 
   <!-- ===================================================================
-       ACTO 5: EL LIBRO COMPLETO + KIT EXCEL v5 (Cierre Placa Noche)
+       ACTO 5: EL LIBRO COMPLETO + KIT EXCEL v5 (Flow + Count + Spotlight)
        =================================================================== -->
   <section id="libro" class="section-pad tapete-grid">
     <div class="wrap">
@@ -317,8 +396,8 @@
         </div>
       </div>
 
-      <!-- Placa Noche: ficha de producto en trato "usted" -->
-      <div class="placa-noche" data-sc-in>
+      <!-- Placa Noche: ficha de producto en trato "usted" con Spotlight de mesa -->
+      <div class="placa-noche" data-sc-in data-sc-spotlight>
         <div class="sc-tilt-wrap" data-sc-tilt="5">
           <div class="placa-noche__cover">
             <img src="assets/portada-libro.webp" alt="Libro digital Primavera P6 en Obra Edición 2.1 más Kit Excel v5" width="460" height="640">
