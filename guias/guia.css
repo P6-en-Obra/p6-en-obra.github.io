@@ -525,10 +525,13 @@ input:focus-visible {
 .guide-article {
   display: grid;
   gap: 28px;
+  min-width: 0;
 }
 
 .paper-sheet {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--papel);
   border: 2px solid var(--tinta);
   box-shadow: var(--sombra-hoja);
@@ -825,8 +828,11 @@ input:focus-visible {
 /* ---------- Tablas técnicas de datos (scroll seguro en móvil) ---------- */
 .data-card {
   margin: 20px 0;
+  min-width: 0;
+  max-width: 100%;
   background: var(--blanco);
   border: 2px solid var(--tinta);
+  overflow: hidden;
 }
 
 .data-card__head {
@@ -850,8 +856,9 @@ input:focus-visible {
   color: var(--amarillo);
 }
 
-.data-card__title {
-  margin: 2px 0 0;
+.data-card__title,
+.paper-sheet .data-card__title {
+  margin: 4px 0 0;
   font-family: var(--font-serif);
   font-size: 19px;
   color: var(--papel);
@@ -938,14 +945,19 @@ input:focus-visible {
 /* ---------- Figuras y gráficos SVG técnicos ---------- */
 .figure-card {
   margin: 22px 0;
+  min-width: 0;
+  max-width: 100%;
   background: var(--blanco);
   border: 2px solid var(--tinta);
+  overflow: hidden;
 }
 
 .figure-card__canvas {
+  max-width: 100%;
   padding: 18px 16px 10px;
   background: var(--blanco);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .figure-card__svg {
@@ -1145,7 +1157,8 @@ input:focus-visible {
   color: var(--amarillo);
 }
 
-.cta-box h3 {
+.cta-box h3,
+.paper-sheet .cta-box h3 {
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-size: 21px;
