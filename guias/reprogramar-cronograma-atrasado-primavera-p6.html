@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía 04: Cómo reprogramar un cronograma atrasado en Primavera P6 · P6 en Obra</title>
+  <meta name="description" content="Guía práctica de recuperación de atrasos en Primavera P6 Professional v22: diagnóstico previo, 8 pasos de reprogramación sin maquillar, Retained Logic vs Progress Override y checklist defendible.">
+  <link rel="canonical" href="https://p6-en-obra.github.io/guias/reprogramar-cronograma-atrasado-primavera-p6.html">
+  <link rel="icon" href="../assets/grua.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guia.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cómo reprogramar un cronograma atrasado en Primavera P6",
+    "author": { "@type": "Person", "name": "Neri Peralta" },
+    "publisher": { "@type": "Organization", "name": "Primavera P6 en Obra" },
+    "inLanguage": "es",
+    "mainEntityOfPage": "https://p6-en-obra.github.io/guias/reprogramar-cronograma-atrasado-primavera-p6.html"
+  }
+  </script>
+</head>
+<body>
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="dossier-nav">
+  <a class="brand-mark" href="../" aria-label="Inicio Primavera P6 en Obra">
+    <img src="../assets/grua-clara.svg" alt="" width="24" height="26">
+    <span class="brand-word">
+      <span class="brand-word__p6">P6</span>
+      <span class="brand-word__obra">en Obra</span>
+    </span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <ul class="dossier-tabs">
+      <li><a href="../#metodo">El Método</a></li>
+      <li><a href="./" class="is-active">Guías Técnicas</a></li>
+      <li><a href="../#ruta-cero">Ruta Cero</a></li>
+      <li><a href="../#libro">Libro + Kit</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="../#ruta-cero">RUTA CERO GRATIS</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div class="guide-hero__inner">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="../">Inicio</a>
+      <span>/</span>
+      <a href="./">Guías Técnicas</a>
+      <span>/</span>
+      <span>Guía 04 · Recuperación</span>
+    </nav>
+    <span class="guide-hero__tag">GUÍA 04 · RECUPERACIÓN Y RUTA CRÍTICA · PRIMAVERA P6 v22</span>
+    <h1 id="guide-title">Cómo reprogramar un cronograma atrasado en Primavera P6</h1>
+    <p class="guide-hero__lead">Bajar duraciones a mano mueve la barra en pantalla, pero no crea cuadrillas. Aprende a diagnosticar el atraso real, modelar escenarios construibles y defender cada día recuperado en comité técnico.</p>
+    <div class="guide-meta">
+      <span><strong>Autor:</strong> Neri Peralta</span>
+      <span><strong>Aplicación:</strong> Construcción y minería</span>
+      <span><strong>Herramienta:</strong> Primavera P6 Professional v22</span>
+      <span><strong>Lectura:</strong> 9 min</span>
+    </div>
+    <div class="guide-kpis">
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Caso didáctico · Línea base</span>
+        <span class="guide-kpi__val">24 jornadas</span>
+        <span class="guide-kpi__note">Secuencia A → B → C → D → E (12 j pendientes al día 12)</span>
+      </div>
+      <div class="guide-kpi guide-kpi--alerta">
+        <span class="guide-kpi__label">Pronóstico sin recuperación</span>
+        <span class="guide-kpi__val">14 jornadas (+2 d)</span>
+        <span class="guide-kpi__note">6 j restantes de C + 6 j de D + 2 j de E</span>
+      </div>
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Escenario con frente liberado</span>
+        <span class="guide-kpi__val">12 jornadas (-2 d)</span>
+        <span class="guide-kpi__note">Solape real C/D tras liberar frente, sin falsear avances</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="guide-shell">
+  <aside class="guide-sidebar" aria-label="Índice y acceso rápido">
+    <div class="toc-card">
+      <div class="toc-card__head">
+        <h2 class="toc-card__title">En esta guía</h2>
+        <button class="toc-toggle" type="button" aria-expanded="true">Ocultar</button>
+      </div>
+      <ol class="toc-list">
+        <li><a href="#diferencia" class="is-current">Actualizar vs. reprogramar</a></li>
+        <li><a href="#diagnostico">Diagnóstico previo</a></li>
+        <li><a href="#procedimiento">Procedimiento en 8 pasos</a></li>
+        <li><a href="#ejemplo">Caso: recuperar 2 jornadas</a></li>
+        <li><a href="#opciones-p6">Retained Logic vs. Progress Override</a></li>
+        <li><a href="#cuando-formalizar">Cuándo formalizar y checklist</a></li>
+        <li><a href="#referencias">Pestañas y referencias Oracle</a></li>
+      </ol>
+    </div>
+
+    <div class="side-guides">
+      <h2 class="side-guides__title">Todas las guías</h2>
+      <ul class="side-guides__list">
+        <li><a href="curva-s-primavera-p6-excel.html"><span class="side-guides__num">Guía 01 · Curva S</span>Curva S de HH en P6 y Excel</a></li>
+        <li><a href="actualizar-cronograma-primavera-p6.html"><span class="side-guides__num">Guía 02 · Corte F9</span>Actualizar un cronograma en P6</a></li>
+        <li><a href="control-horas-hombre-primavera-p6-excel.html"><span class="side-guides__num">Guía 03 · HH y EAC</span>Control de horas hombre y proyección</a></li>
+        <li><a href="reprogramar-cronograma-atrasado-primavera-p6.html" class="is-active"><span class="side-guides__num">Guía 04 · Recuperación</span>Reprogramar un cronograma atrasado</a></li>
+      </ul>
+    </div>
+
+    <div class="side-cta">
+      <span class="side-cta__kicker">100 % GRATIS · 21 PÁGINAS</span>
+      <p>¿Quieres dominar la base antes de recuperar cronogramas complejos? Pide gratis Ruta Cero.</p>
+      <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">IR A RUTA CERO GRATIS</a>
+    </div>
+  </aside>
+
+  <main class="guide-article">
+
+    <section id="diferencia" class="paper-sheet">
+      <p class="sheet-kicker">CRITERIO DE TERRENO · GUÍA 04</p>
+      <h2>Actualizar no es lo mismo que reprogramar</h2>
+      <p><strong>Actualizar</strong> es registrar avances reales a una Data Date y recalcular el pronóstico con la lógica vigente. <strong>Reprogramar</strong> es modificar de manera fundamentada secuencias, duraciones, calendarios, recursos o hitos para responder a una desviación y, si aplica, presentar el escenario a aprobación contractual.</p>
+      <div class="callout callout--alerta">
+        <span class="callout__label">REGLA INNEGOCIABLE</span>
+        <p>Nunca «resuelvas» un atraso modificando <em>Actual Start / Actual Finish</em>, eliminando relaciones sin justificación ni reemplazando la línea base aprobada. Toda recuperación exige condiciones verificables en terreno.</p>
+      </div>
+    </section>
+
+    <section id="diagnostico" class="paper-sheet">
+      <p class="sheet-kicker">PASO PREVIO</p>
+      <h2>Diagnóstico previo: encuentra el verdadero atraso</h2>
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">D1</span>
+            <h3 class="step-card__title">Respalda el corte y protege la línea base contractual</h3>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA DE APOYO</span>
+            <span class="p6-route__path">Project → Maintain Baselines / Assign Baselines; File → Export → Primavera PM - (XER)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> No sobreescribas nunca la versión contractual de referencia.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">D2</span>
+            <h3 class="step-card__title">Audita Data Date, F9 y causas raíz antes de proponer medidas</h3>
+          </div>
+          <ul>
+            <li>Revisa Data Date, Actual Start/Finish, Remaining Duration, calendarios y restricciones vigentes.</li>
+            <li>Ejecuta F9 con las opciones de programación documentadas y guarda el registro de versión.</li>
+            <li>Compara fechas de fin y hitos contra la línea base; distingue holguras, ruta crítica y rutas cercanas a crítica.</li>
+            <li>Identifica actividades fuera de secuencia y revisa <em>Retained Logic</em> vs. <em>Progress Override</em>.</li>
+            <li>Separa causas reales: rendimiento, acceso a frentes, ingeniería, suministros, interferencias, permisos y aumento de cantidades.</li>
+          </ul>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA DE APOYO</span>
+            <span class="p6-route__path">Tools → Schedule (F9) → Options → Schedule</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Guarda el registro de programación (Schedule Log) y versión del corte base.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="procedimiento" class="paper-sheet">
+      <p class="sheet-kicker">PROCEDIMIENTO DE RECUPERACIÓN EN P6 v22</p>
+      <h2>8 pasos para reprogramar con sustento operativo</h2>
+
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Congelar el estado de entrada</h3>
+          </div>
+          <p>Guarda una copia identificada del programa actualizado (forecast sin medidas) junto con la documentación de la desviación. Define la fecha de corte y el alcance exacto de la recuperación.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">File → Export → Primavera PM - (XER); Project → Maintain Baselines y Assign Baselines</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Conserva la BL contractual original y trabaja los escenarios de recuperación en una copia aparte.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Seleccionar las actividades que impulsan el término</h3>
+          </div>
+          <p>Visualiza <em>Total Float</em>, relaciones e hitos. No reduzcas duraciones de actividades con holgura que no mueven el fin pronosticado salvo que exista otro beneficio técnico demostrado.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">View → Columns (Total Float, Start, Finish, Remaining Duration); Activity Details → Predecessors / Successors; View → Show on Bottom → Trace Logic</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Inspecciona la cadena crítica real que empuja los hitos comprometidos.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Verificar restricciones antes de comprimir</h3>
+          </div>
+          <p>Confirma constructabilidad, secuencia segura, planos liberados, entrega de equipos, accesos, permisos, recursos, calidad y supervisión. Una relación <em>Start-to-Start (SS)</em> solo es defendible cuando puede existir solapamiento real de trabajos.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → Status (fechas) / Predecessors-Successors / General (tipo y calendario)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> La liberación de planos, permisos y accesos se valida en registros de obra, no con un botón automático de P6.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">04</span>
+            <h3 class="step-card__title">Diseñar alternativas sin falsear el avance</h3>
+          </div>
+          <p>Compara palancas operativas reales: <strong>a)</strong> refuerzo de cuadrillas/productividad; <strong>b)</strong> trabajo en turnos si el calendario y las condiciones lo permiten; <strong>c)</strong> paralelismo por frentes liberados; <strong>d)</strong> abastecimiento anticipado; <strong>e)</strong> eliminación de esperas administrativas. Cada medida debe llevar responsable, costo, riesgo y fecha de habilitación.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → General (Duration Type) / Resources (asignaciones) / Status (Remaining Duration) / Predecessors-Successors</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Prepara las alternativas en una copia del programa respaldada por terreno.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">05</span>
+            <h3 class="step-card__title">Modelar relaciones y duraciones consistentes</h3>
+          </div>
+          <p>Divide actividades grandes por frentes o entregables cuando corresponda y crea hitos intermedios. Evita sustituir sistemáticamente vínculos FS por SS con lags arbitrarios; documenta por qué cada sucesora puede iniciar antes del cierre de su predecesora.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → Predecessors / Relationships → Assign (Relationship Type y Lag); Status → Remaining Duration</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Divide por frentes cuando aplique y vincula FS/SS/FF solo según constructabilidad comprobada.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">06</span>
+            <h3 class="step-card__title">Programar nuevamente con F9</h3>
+          </div>
+          <p>Conserva exactamente la misma <strong>Data Date</strong> para poder comparar escenarios, verifica <em>Options</em> y ejecuta <em>Schedule</em>. Revisa nuevo fin, <em>Total Float</em>, rutas críticas secundarias, hitos y conflictos de recursos: que el algoritmo cierre una fecha no garantiza que sea construible.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Tools → Schedule (F9) → misma Data Date → Options (Retained Logic / Progress Override) → Schedule</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Inspecciona fechas, holguras, hitos y picos de recursos resultantes.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">07</span>
+            <h3 class="step-card__title">Seleccionar la alternativa con trazabilidad</h3>
+          </div>
+          <p>Compara en una matriz: jornadas recuperadas, incremento de HH, costo, productividad exigida, seguridad y restricciones pendientes. Selecciona el escenario con sustento real para llevarlo a aprobación.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6 / EXCEL</span>
+            <span class="p6-route__path">View → Columns (Start, Finish, Total Float, Remaining Duration); File → Export → Spreadsheet (XLSX)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Arma la matriz comparativa de escenarios con evidencia, riesgos y responsables.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">08</span>
+            <h3 class="step-card__title">Mantener línea base y control posterior</h3>
+          </div>
+          <p>Presentar una reprogramación no equivale a aprobación. Hasta recibir autorización formal, informa por separado la línea base vigente, el forecast sin medidas y el escenario propuesto, con seguimiento semanal de compromisos.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Assign Baselines (conservar BL vigente) → View → Columns (fechas BL y forecast)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Cambia la línea base únicamente después de recibir autorización formal.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ejemplo" class="paper-sheet">
+      <p class="sheet-kicker">EJEMPLO DIDÁCTICO · GUÍA 04</p>
+      <h2>Ejemplo: recuperar dos jornadas en el camino de término</h2>
+      <p>Caso didáctico con secuencia <strong>A → B → C → D → E</strong>, calendario de 5 jornadas por semana sin feriados ni restricciones adicionales. Línea base total: <strong>24 jornadas</strong> (A: 4, B: 5, C: 7, D: 6, E: 2). Al día 12 del calendario de trabajo el estado es:</p>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 04 · TABLA 01</span>
+            <h3 class="data-card__title">Actividades del caso de recuperación</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Secuencia A → B → C → D → E · BL: 24 jornadas</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Fase</th>
+                <th class="num">Duración original</th>
+                <th>Situación al corte (Día 12)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>A · Obras preliminares</td><td class="num">4 jornadas</td><td>Finalizada</td></tr>
+              <tr><td>B · Fundaciones</td><td class="num">5 jornadas</td><td>Finalizada</td></tr>
+              <tr class="is-highlight"><td>C · Montaje estructural</td><td class="num">7 jornadas</td><td>En curso; <strong>6 jornadas restantes</strong></td></tr>
+              <tr><td>D · Montaje de equipos</td><td class="num">6 jornadas</td><td>Sin iniciar</td></tr>
+              <tr><td>E · Pruebas</td><td class="num">2 jornadas</td><td>Sin iniciar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">Plan pendiente según BL: 12 jornadas (4 de C + 6 de D + 2 de E) · Pronóstico sin recuperación: 14 jornadas (6 + 6 + 2 = +2 jornadas de atraso).</div>
+      </div>
+
+      <p><strong>Alternativa operativa de recuperación:</strong> subdividir C (Montaje estructural) en frentes de montaje. Si se libera un frente estructural tras 4 jornadas restantes de C y ese frente permite iniciar un tramo de D (Montaje de equipos), se pueden <span class="hl-amarillo">solapar 2 jornadas reales de C y D</span>. El horizonte remanente baja de 14 a 12 jornadas sin falsear avances ni tocar hechos reales, siempre sujeto a validar constructabilidad y trabajos habilitantes en P6.</p>
+
+      <figure class="figure-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 04 · FIGURA 01</span>
+            <h3 class="data-card__title">Recuperación conceptual de 2 jornadas mediante trabajo por frentes</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico esquemático · Jornadas laborables desde el corte</span>
+        </div>
+        <div class="figure-card__canvas">
+          <svg class="figure-card__svg" viewBox="0 0 680 285" role="img" aria-label="Comparación de tres escenarios desde el corte: Línea base 12 jornadas; Pronóstico sin recuperación 14 jornadas; Escenario con frente liberado 12 jornadas solapando 2 jornadas de Estructura y Equipos">
+            <!-- Escala X: 0 a 14 jornadas; x = 44 + j * 42 -->
+            <g stroke="#e6e2d8" stroke-width="1">
+              <line x1="44" y1="22" x2="44" y2="238"/>
+              <line x1="128" y1="22" x2="128" y2="238"/>
+              <line x1="212" y1="22" x2="212" y2="238"/>
+              <line x1="296" y1="22" x2="296" y2="238"/>
+              <line x1="380" y1="22" x2="380" y2="238"/>
+              <line x1="464" y1="22" x2="464" y2="238"/>
+              <line x1="548" y1="22" x2="548" y2="238"/>
+              <line x1="632" y1="22" x2="632" y2="238"/>
+            </g>
+            <!-- Línea meta Día 12 -->
+            <line x1="548" y1="18" x2="548" y2="238" stroke="#1a5ca8" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <line x1="44" y1="238" x2="640" y2="238" stroke="#171813" stroke-width="1.5"/>
+
+            <!-- Escenario 1: Pendiente según línea base (0-4 C, 4-10 D, 10-12 E) -->
+            <text x="44" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#171813">1. Pendiente según línea base (12 jornadas)</text>
+            <rect x="44" y="42" width="168" height="26" fill="#1f2b37"/>
+            <text x="128" y="59" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f6f3ec" text-anchor="middle">C · Estructura (4 j)</text>
+            <rect x="212" y="42" width="252" height="26" fill="#ecc63f" stroke="#171813" stroke-width="1"/>
+            <text x="338" y="59" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#171813" text-anchor="middle">D · Equipos (6 j)</text>
+            <rect x="464" y="42" width="84" height="26" fill="#5b6b7a"/>
+            <text x="506" y="59" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">E (2 j)</text>
+
+            <!-- Escenario 2: Pronóstico sin recuperación (0-6 C, 6-12 D, 12-14 E) -->
+            <text x="44" y="106" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#cb212c">2. Pronóstico sin recuperación (14 jornadas · +2 d de atraso)</text>
+            <rect x="44" y="114" width="252" height="26" fill="#1f2b37"/>
+            <text x="170" y="131" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f6f3ec" text-anchor="middle">C · Estructura (6 j)</text>
+            <rect x="296" y="114" width="252" height="26" fill="#ecc63f" stroke="#171813" stroke-width="1"/>
+            <text x="422" y="131" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#171813" text-anchor="middle">D · Equipos (6 j)</text>
+            <rect x="548" y="114" width="84" height="26" fill="#cb212c"/>
+            <text x="590" y="131" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">E (+2 j)</text>
+
+            <!-- Escenario 3: Escenario con frente liberado (0-6 C, 4-10 D solapado 2j, 10-12 E) -->
+            <text x="44" y="178" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#165131">3. Escenario con frente liberado (12 jornadas · 2 j solapadas C/D)</text>
+            <rect x="44" y="186" width="252" height="20" fill="#1f2b37"/>
+            <text x="170" y="200" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#f6f3ec" text-anchor="middle">C · Estructura (6 j)</text>
+            <rect x="212" y="208" width="252" height="20" fill="#ecc63f" stroke="#171813" stroke-width="1"/>
+            <text x="338" y="222" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#171813" text-anchor="middle">D · Equipos (6 j · inicia tras frente en j4)</text>
+            <rect x="464" y="208" width="84" height="20" fill="#237449"/>
+            <text x="506" y="222" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">E (2 j)</text>
+
+            <!-- Eje X -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5954" text-anchor="middle">
+              <text x="44" y="256">0</text><text x="128" y="256">2</text><text x="212" y="256">4</text>
+              <text x="296" y="256">6</text><text x="380" y="256">8</text><text x="464" y="256">10</text>
+              <text x="548" y="256" fill="#1a5ca8" font-weight="700">12</text><text x="632" y="256" fill="#cb212c" font-weight="700">14</text>
+            </g>
+            <text x="338" y="276" font-family="Inter, sans-serif" font-size="12" fill="#5a5954" text-anchor="middle">Jornadas laborables desde el corte (diagrama esquemático, ejemplo didáctico)</text>
+          </svg>
+        </div>
+        <div class="figure-card__legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#1f2b37;"></span>C · Montaje estructural</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ecc63f;"></span>D · Montaje de equipos</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#237449;"></span>E · Pruebas en fecha meta (j12)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#cb212c;"></span>Atraso sin recuperación (+2 j)</span>
+        </div>
+      </figure>
+    </section>
+
+    <section id="opciones-p6" class="paper-sheet">
+      <p class="sheet-kicker">OPCIONES DE PROGRAMACIÓN EN F9</p>
+      <h2>Retained Logic y Progress Override: decisión que cambia el pronóstico</h2>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 04 · TABLA 02</span>
+            <h3 class="data-card__title">Opciones de programación en P6 para avance fuera de secuencia</h3>
+          </div>
+          <span class="data-card__sub">Tools → Schedule (F9) → Options</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Opción</th>
+                <th>Interpretación práctica en obra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-highlight"><td><strong>Retained Logic</strong></td><td>El trabajo restante de una actividad con avance fuera de secuencia respeta sus precedencias pendientes.</td></tr>
+              <tr><td><strong>Progress Override</strong></td><td>Permite programar el trabajo restante sin retrasarlo por determinadas relaciones de precedencia no cumplidas; exige revisión estricta.</td></tr>
+              <tr><td><strong>Actual Dates</strong></td><td>Utiliza fechas reales en los pases de programación; su uso requiere análisis del comportamiento y criterios del proyecto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">No cambies las opciones solo para mostrar una mejor fecha; documenta y mantén consistente el criterio entre actualizaciones.</div>
+      </div>
+
+      <p>La elección debe quedar registrada y mantenerse estable entre cortes para que la comparación sea trazable. Cambiar <em>Options</em> solo para mejorar la fecha contractual es un error grave de control (puedes ver este efecto en vivo en el <a href="../#metodo">simulador F9 de la portada</a>).</p>
+    </section>
+
+    <section id="cuando-formalizar" class="paper-sheet">
+      <p class="sheet-kicker">GOBIERNO DEL CRONOGRAMA</p>
+      <h2>¿Cuándo corresponde formalizar una reprogramación?</h2>
+      <p>No existe un porcentaje universal que obligue a reprogramar. Como criterio interno de alerta puede evaluarse una desviación del orden del <strong>10 %</strong> entre avance real y previsto, pero la decisión contractual depende siempre de hitos comprometidos, ruta crítica, riesgos y el procedimiento de aprobación del mandante. Una desviación menor puede ser crítica si golpea un hito irreversible.</p>
+
+      <div class="checklist-wrap" data-checklist-id="guia-04-reprogramar">
+        <div class="checklist-head">
+          <strong>Checklist de una propuesta de recuperación defendible</strong>
+          <span class="checklist-count">0 de 8 verificados</span>
+        </div>
+        <div class="checklist-bar"><div class="checklist-bar__fill"></div></div>
+        <ul class="checklist-items">
+          <li><label><input type="checkbox"><span>Programa actualizado con Data Date y evidencia real de terreno.</span></label></li>
+          <li><label><input type="checkbox"><span>Línea base vigente protegida y comparada sin sobreescribir.</span></label></li>
+          <li><label><input type="checkbox"><span>Causas del atraso y responsables identificados con claridad.</span></label></li>
+          <li><label><input type="checkbox"><span>Medidas de recuperación respaldadas por frentes y recursos realmente liberados.</span></label></li>
+          <li><label><input type="checkbox"><span>Relaciones (FS/SS/FF) y calendarios justificados técnicamente.</span></label></li>
+          <li><label><input type="checkbox"><span>Impacto en HH, costo, seguridad y suministros analizado.</span></label></li>
+          <li><label><input type="checkbox"><span>Nuevo fin e hitos recalculados con F9 (misma Data Date y opciones registradas).</span></label></li>
+          <li><label><input type="checkbox"><span>Estado de aprobación (propuesto vs. aprobado) informado con claridad.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-sheet paper-sheet--noche" aria-label="Siguiente paso">
+      <p class="sheet-kicker">CONTINÚA CON PRIMAVERA P6 EN OBRA</p>
+      <h2>Defiende tu programa en comité con criterio técnico</h2>
+      <div class="cta-split">
+        <div class="cta-box">
+          <div>
+            <span class="cta-box__tag">100 % GRATIS · PDF 21 PÁGINAS</span>
+            <h3>Ruta Cero en Primavera P6</h3>
+            <p>Aprende desde cero a estructurar proyectos, guardar línea base y ejecutar tu primer corte F9 sin errores de base.</p>
+          </div>
+          <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">PEDIR RUTA CERO GRATIS ($0)</a>
+        </div>
+        <div class="cta-box cta-box--libro">
+          <div>
+            <span class="cta-box__tag">340 PÁGINAS + KIT EXCEL v5 (13 HOJAS)</span>
+            <h3>Libro Profesional + Kit Excel v5</h3>
+            <p>60 capítulos y casos reales de construcción y minería: auditoría de ruta crítica, cortes F9, HH, 3WLA y recuperación.</p>
+            <div class="cta-box__price">
+              <strong data-p6-text="libro-precio-actual">$32 USD</strong>
+              <s data-p6-text="libro-precio-antes">$42 USD</s>
+            </div>
+          </div>
+          <a class="p6-btn p6-btn--blanco" data-p6-link="libro-checkout" href="https://pay.hotmart.com/R108267470I" target="_blank" rel="noopener">COMPRAR EN HOTMART</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-pager" aria-label="Navegación entre guías">
+      <a class="pager-link" href="control-horas-hombre-primavera-p6-excel.html">
+        <span class="pager-link__dir">← Guía anterior</span>
+        <span class="pager-link__title">Guía 03: Control de horas hombre en P6 y Excel</span>
+      </a>
+      <a class="pager-link pager-link--next" href="./">
+        <span class="pager-link__dir">Índice completo →</span>
+        <span class="pager-link__title">Volver a todas las Guías Técnicas</span>
+      </a>
+    </nav>
+
+    <section id="referencias" class="paper-sheet">
+      <p class="sheet-kicker">SOPORTE DE INTERFAZ Y REFERENCIAS</p>
+      <h2>Si no encuentras una pestaña o un campo</h2>
+      <p>Rutas orientadas a Primavera P6 Professional de escritorio con menús en inglés. Para mostrar <em>Activity Details</em>: <strong>Project → Activities → View → Show on Bottom → Activity Details</strong>. Si falta una pestaña (<em>Status, Resources, General, Predecessors, Successors</em>), abre <strong>Layout Options → Bottom Layout Options</strong> y agrégala a <em>Display Tabs</em>. Antes de editar, guarda un layout de trabajo.</p>
+      <div class="callout callout--nota">
+        <span class="callout__label">VALIDACIÓN Y ALCANCE</span>
+        <p>Rutas contrastadas con la ayuda oficial de Oracle para P6 Professional (versiones 23–25). Los casos numéricos (secuencia A–E de 24 jornadas) son ejemplos didácticos simulados.</p>
+      </div>
+      <ul class="ref-list">
+        <li><strong>Oracle · General Tab (Scheduling Options):</strong> <a href="https://docs.oracle.com/cd/E75420_01/p6help/en/6067.htm" target="_blank" rel="noopener">docs.oracle.com/.../6067.htm</a></li>
+        <li><strong>Oracle · Create a baseline:</strong> <a href="https://docs.oracle.com/cd/F25600_01/client_help/en_US/create_a_baseline.htm" target="_blank" rel="noopener">docs.oracle.com/.../create_a_baseline.htm</a></li>
+        <li><strong>Oracle · P6 Professional User Guide (PDF):</strong> <a href="https://docs.oracle.com/cd/F88968_01/English/User_Guides/p6_pro_user/p6_pro_user.pdf" target="_blank" rel="noopener">docs.oracle.com/.../p6_pro_user.pdf</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span><strong>Primavera P6 en Obra</strong> · Neri Peralta. Material técnico independiente para construcción y minería.</span>
+    <div class="site-footer__links">
+      <a href="../">Inicio</a>
+      <a href="./">Guías Técnicas</a>
+      <a data-p6-link="email" href="mailto:contacto.p6enobra@gmail.com" data-p6-text="contacto-email">contacto.p6enobra@gmail.com</a>
+      <a data-p6-link="instagram" href="https://www.instagram.com/primaverap6enobra/" target="_blank" rel="noopener" data-p6-text="contacto-ig">@primaverap6enobra</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>

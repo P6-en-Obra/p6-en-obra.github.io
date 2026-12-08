@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía 03: Cómo controlar las horas hombre con Primavera P6 y Excel · P6 en Obra</title>
+  <meta name="description" content="Guía práctica para controlar horas hombre (HH) en Primavera P6 Professional v22 y Excel: presupuesto, reales, remanentes, proyección EAC = Actual + Remaining y alertas de gestión.">
+  <link rel="canonical" href="https://p6-en-obra.github.io/guias/control-horas-hombre-primavera-p6-excel.html">
+  <link rel="icon" href="../assets/grua.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guia.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cómo controlar las horas hombre con Primavera P6 y Excel",
+    "author": { "@type": "Person", "name": "Neri Peralta" },
+    "publisher": { "@type": "Organization", "name": "Primavera P6 en Obra" },
+    "inLanguage": "es",
+    "mainEntityOfPage": "https://p6-en-obra.github.io/guias/control-horas-hombre-primavera-p6-excel.html"
+  }
+  </script>
+</head>
+<body>
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="dossier-nav">
+  <a class="brand-mark" href="../" aria-label="Inicio Primavera P6 en Obra">
+    <img src="../assets/grua-clara.svg" alt="" width="24" height="26">
+    <span class="brand-word">
+      <span class="brand-word__p6">P6</span>
+      <span class="brand-word__obra">en Obra</span>
+    </span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <ul class="dossier-tabs">
+      <li><a href="../#metodo">El Método</a></li>
+      <li><a href="./" class="is-active">Guías Técnicas</a></li>
+      <li><a href="../#ruta-cero">Ruta Cero</a></li>
+      <li><a href="../#libro">Libro + Kit</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="../#ruta-cero">RUTA CERO GRATIS</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div class="guide-hero__inner">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="../">Inicio</a>
+      <span>/</span>
+      <a href="./">Guías Técnicas</a>
+      <span>/</span>
+      <span>Guía 03 · Control de HH</span>
+    </nav>
+    <span class="guide-hero__tag">GUÍA 03 · PRODUCTIVIDAD Y FORECAST · PRIMAVERA P6 v22 + EXCEL</span>
+    <h1 id="guide-title">Cómo controlar las horas hombre con Primavera P6 y Excel</h1>
+    <p class="guide-hero__lead">La pregunta decisiva en obra no es cuánto gastaste esta semana, sino con cuánto vas a terminar: aprende a proyectar EAC = Actual + Remaining, separar avance físico de consumo y configurar alertas reales en Excel.</p>
+    <div class="guide-meta">
+      <span><strong>Autor:</strong> Neri Peralta</span>
+      <span><strong>Aplicación:</strong> Construcción y minería</span>
+      <span><strong>Herramientas:</strong> Primavera P6 Professional v22 + Excel</span>
+      <span><strong>Lectura:</strong> 8 min</span>
+    </div>
+    <div class="guide-kpis">
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Caso didáctico · Presupuesto</span>
+        <span class="guide-kpi__val">1.386 HH</span>
+        <span class="guide-kpi__note">3 disciplinas de mano de obra (Labor)</span>
+      </div>
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Proyección al término (EAC)</span>
+        <span class="guide-kpi__val">1.466 HH</span>
+        <span class="guide-kpi__note">466 HH reales + 1.000 HH remanentes</span>
+      </div>
+      <div class="guide-kpi guide-kpi--alerta">
+        <span class="guide-kpi__label">Desviación proyectada</span>
+        <span class="guide-kpi__val">+80 HH (+5,77 %)</span>
+        <span class="guide-kpi__note">Concentrada en Obras civiles (+58 HH) y Tierras (+22 HH)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="guide-shell">
+  <aside class="guide-sidebar" aria-label="Índice y acceso rápido">
+    <div class="toc-card">
+      <div class="toc-card__head">
+        <h2 class="toc-card__title">En esta guía</h2>
+        <button class="toc-toggle" type="button" aria-expanded="true">Ocultar</button>
+      </div>
+      <ol class="toc-list">
+        <li><a href="#enfoque" class="is-current">Presupuesto, consumo y restante</a></li>
+        <li><a href="#conceptos">Conceptos imprescindibles</a></li>
+        <li><a href="#configuracion">Configuración en 7 pasos</a></li>
+        <li><a href="#ejemplo">Ejemplo por disciplina (EAC)</a></li>
+        <li><a href="#avance-vs-hh">Avance físico vs. HH y cuadrilla</a></li>
+        <li><a href="#formulas-excel">Fórmulas copiables en Excel</a></li>
+        <li><a href="#alertas">Alertas de gestión y checklist</a></li>
+        <li><a href="#referencias">Pestañas y referencias Oracle</a></li>
+      </ol>
+    </div>
+
+    <div class="side-guides">
+      <h2 class="side-guides__title">Todas las guías</h2>
+      <ul class="side-guides__list">
+        <li><a href="curva-s-primavera-p6-excel.html"><span class="side-guides__num">Guía 01 · Curva S</span>Curva S de HH en P6 y Excel</a></li>
+        <li><a href="actualizar-cronograma-primavera-p6.html"><span class="side-guides__num">Guía 02 · Corte F9</span>Actualizar un cronograma en P6</a></li>
+        <li><a href="control-horas-hombre-primavera-p6-excel.html" class="is-active"><span class="side-guides__num">Guía 03 · HH y EAC</span>Control de horas hombre y proyección</a></li>
+        <li><a href="reprogramar-cronograma-atrasado-primavera-p6.html"><span class="side-guides__num">Guía 04 · Recuperación</span>Reprogramar un cronograma atrasado</a></li>
+      </ul>
+    </div>
+
+    <div class="side-cta">
+      <span class="side-cta__kicker">100 % GRATIS · 21 PÁGINAS</span>
+      <p>¿Aún ordenando tu primer proyecto en P6? Pide gratis Ruta Cero y arma una base limpia.</p>
+      <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">IR A RUTA CERO GRATIS</a>
+    </div>
+  </aside>
+
+  <main class="guide-article">
+
+    <section id="enfoque" class="paper-sheet">
+      <p class="sheet-kicker">ENFOQUE DE CONTROL · GUÍA 03</p>
+      <h2>El control de HH: presupuesto, consumo y trabajo restante</h2>
+      <p>En construcción y minería, controlar horas hombre no consiste en limitarse a comparar lo gastado contra el presupuesto original. También debes estimar cuántas horas faltan para terminar el alcance considerando rendimiento real y restricciones en terreno.</p>
+      <p>La pregunta que define el comité no es solo «¿cuánto hemos consumido?», sino <span class="hl-amarillo">«¿con cuánto terminaremos si mantenemos las condiciones actuales?»</span>. Para responderla necesitas proyectar las HH remanentes (<strong>EAC = Actual + Remaining</strong>).</p>
+    </section>
+
+    <section id="conceptos" class="paper-sheet">
+      <p class="sheet-kicker">CAMPOS DE PRIMAVERA P6 PROFESSIONAL</p>
+      <h2>Conceptos básicos para el control de HH</h2>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 03 · TABLA 01</span>
+            <h3 class="data-card__title">Campos de Primavera P6 y su interpretación</h3>
+          </div>
+          <span class="data-card__sub">Recursos de mano de obra (Labor)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Significado y uso en obra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Budgeted o Planned Labor Units</strong></td><td>HH originalmente planificadas para el alcance definido.</td></tr>
+              <tr><td><strong>Actual Labor Units</strong></td><td>HH registradas por recursos de mano de obra (Labor).</td></tr>
+              <tr><td><strong>Remaining Labor Units</strong></td><td>HH estimadas para ejecutar el trabajo pendiente.</td></tr>
+              <tr><td><strong>At Completion Labor Units / EAC HH</strong></td><td>Suma de <code>Actual Labor Units + Remaining Labor Units</code>.</td></tr>
+              <tr><td><strong>Desviación al término</strong></td><td><code>EAC HH - Budgeted Labor Units</code>.</td></tr>
+              <tr><td><strong>Avance físico</strong></td><td>Cantidades ejecutadas / cantidades totales, medido de forma independiente.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">Control: el porcentaje Units % Complete no equivale automáticamente al avance físico.</div>
+      </div>
+
+      <div class="callout callout--alerta">
+        <span class="callout__label">PRECAUCIÓN EN P6</span>
+        <p>El porcentaje <em>Activity % Complete</em> de tipo <strong>Units</strong> considera unidades laborales y no laborales según las asignaciones. Nunca lo presentes como avance físico ni como porcentaje exclusivo de HH laborales.</p>
+      </div>
+    </section>
+
+    <section id="configuracion" class="paper-sheet">
+      <p class="sheet-kicker">CONFIGURACIÓN EN PRIMAVERA P6 PROFESSIONAL v22</p>
+      <h2>7 pasos para montar un control de HH trazable</h2>
+
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Comprobar que existan recursos laborales</h3>
+          </div>
+          <p>Verifica en <em>Enterprise → Resources</em> que las especialidades sean de tipo <strong>Labor</strong> y que unidades y calendarios sean consistentes. Revisa las asignaciones en <em>Activity Details → Resources</em>.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Enterprise → Resources → Resource Details → General (Resource Type = Labor); Project → Activities → Activity Details → Resources</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Considera solo recursos <strong>Labor</strong> para HH; excluye <em>Nonlabor</em> y <em>Material</em>.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Mostrar campos de HH y asignaciones</h3>
+          </div>
+          <p>Añade al layout <em>Budgeted/Planned Labor Units</em>, <em>Actual Labor Units</em>, <em>Remaining Labor Units</em> y <em>At Completion Labor Units</em>. En el panel inferior revisa el desglose individual por recurso.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → View → Columns → Budgeted/Planned, Actual, Remaining y At Completion Labor Units</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Añade las columnas al layout superior y valida asignaciones individuales en <em>Activity Details → Resources</em>.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Registrar HH reales por parte diario</h3>
+          </div>
+          <p>Actualiza <em>Actual Units</em> desde fuentes validadas (asistencia, partes de equipos/contratistas y horas efectivas). Solo ingresa unidades reales en actividades iniciadas o terminadas.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → actividad iniciada → Activity Details → Resources → Actual Units</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Valida contra asistencia y partes de terreno; revisa recálculos automáticos antes de guardar.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">04</span>
+            <h3 class="step-card__title">Estimar las HH que faltan (Remaining Units)</h3>
+          </div>
+          <p>Calcula <em>Remaining Units</em> con rendimientos reales y cantidades pendientes. No supongas que el presupuesto restante equivale al trabajo pendiente: si existe sobreconsumo, incorpora la tendencia real y el plan de mitigación.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → Activity Details → Resources → Remaining Units</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Ingresa el pronóstico basado en cantidades pendientes × rendimiento y verifica que <code>At Completion = Actual + Remaining</code>.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">05</span>
+            <h3 class="step-card__title">Revisar Duration Type y % Complete Type</h3>
+          </div>
+          <p>En <em>Activity Details → General</em> comprueba el <em>% Complete Type</em> (<em>Physical, Duration</em> o <em>Units</em>) y el <em>Duration Type</em> del proyecto, ya que alteran cómo P6 recalcula unidades, tasas o duraciones al editar. Comprueba los resultados tras F9 antes de distribuir.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → General → Duration Type / Percent Complete Type</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Para llevar avance físico independiente, configura <strong>Physical</strong> en General y registra en <em>Status → Physical %</em>.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">06</span>
+            <h3 class="step-card__title">Exportar un corte trazable a Excel</h3>
+          </div>
+          <p>Exporta a hoja de cálculo o copia la tabla conservando Activity ID, WBS, fecha de corte y unidad de medida; nunca mezcles horas con días en una misma columna.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6 / EXCEL</span>
+            <span class="p6-route__path">File → Export → Spreadsheet (XLSX) → área/plantilla → proyecto → archivo destino → Finish</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Incluye IDs, WBS, unidades y fecha de corte en el encabezado; para series semanales usa <em>Activity Usage Spreadsheet</em>.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">07</span>
+            <h3 class="step-card__title">Calcular EAC y desviaciones en Excel</h3>
+          </div>
+          <p>Crea las columnas Presupuesto HH, Real HH, Remanente HH, EAC HH, Δ HH y Δ %. Calcula <code>EAC = Real + Remanente</code>, <code>Δ = EAC - Presupuesto</code> y <code>Δ % = Δ / Presupuesto</code>. Si el presupuesto es 0, deja Δ % vacío e investiga alcance adicional.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN EXCEL</span>
+            <span class="p6-route__path">Hoja HH_Control → Presupuesto, Real, Remanente, EAC, Δ HH y Δ %</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Aplica las fórmulas por fila en Excel y valida que los totales coincidan exactamente con P6.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ejemplo" class="paper-sheet">
+      <p class="sheet-kicker">EJEMPLO DIDÁCTICO · GUÍA 03</p>
+      <h2>Ejemplo de control por disciplina (Presupuesto vs. EAC)</h2>
+      <p>Cifras ilustrativas del mismo corte considerando solo recursos de mano de obra (ejemplo didáctico, Guía 03):</p>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 03 · TABLA 02</span>
+            <h3 class="data-card__title">Presupuesto, consumo y proyección de HH</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico por disciplina · Mano de obra (Labor)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th class="num">Presup.</th>
+                <th class="num">Real</th>
+                <th class="num">Reman.</th>
+                <th class="num">EAC</th>
+                <th class="num">Δ HH</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Movimiento de tierras</td><td class="num">308</td><td class="num">286</td><td class="num">44</td><td class="num">330</td><td class="num is-delta">+22</td></tr>
+              <tr class="is-highlight"><td>Obras civiles</td><td class="num">462</td><td class="num">180</td><td class="num">340</td><td class="num">520</td><td class="num is-delta">+58</td></tr>
+              <tr><td>Montaje mecánico</td><td class="num">616</td><td class="num">0</td><td class="num">616</td><td class="num">616</td><td class="num">0</td></tr>
+              <tr class="is-total"><td>TOTAL</td><td class="num">1.386</td><td class="num">466</td><td class="num">1.000</td><td class="num">1.466</td><td class="num is-delta">+80 (+5,77 %)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">EAC = 466 + 1.000 = 1.466 HH · Desviación al término = 1.466 - 1.386 = +80 HH (+5,77 %). El consumo actual (466 / 1.466 = 31,79 %) no constituye avance físico.</div>
+      </div>
+
+      <figure class="figure-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 03 · FIGURA 01</span>
+            <h3 class="data-card__title">HH presupuestadas versus EAC por disciplina</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Recursos de mano de obra</span>
+        </div>
+        <div class="figure-card__canvas">
+          <svg class="figure-card__svg" viewBox="0 0 680 290" role="img" aria-label="Gráfico de barras agrupadas comparando HH presupuestadas vs EAC: Movimiento de tierras 308 vs 330; Obras civiles 462 vs 520; Montaje mecánico 616 vs 616">
+            <!-- Rejilla Y (0 a 700 HH; y = 240 - (val/700)*200) -->
+            <g stroke="#e6e2d8" stroke-width="1">
+              <line x1="68" y1="40" x2="646" y2="40"/>
+              <line x1="68" y1="68.6" x2="646" y2="68.6"/>
+              <line x1="68" y1="97.1" x2="646" y2="97.1"/>
+              <line x1="68" y1="125.7" x2="646" y2="125.7"/>
+              <line x1="68" y1="154.3" x2="646" y2="154.3"/>
+              <line x1="68" y1="182.9" x2="646" y2="182.9"/>
+              <line x1="68" y1="211.4" x2="646" y2="211.4"/>
+            </g>
+            <line x1="68" y1="240" x2="646" y2="240" stroke="#171813" stroke-width="1.5"/>
+            <line x1="68" y1="34" x2="68" y2="240" stroke="#171813" stroke-width="1.5"/>
+
+            <!-- Etiquetas eje Y -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5954" text-anchor="end">
+              <text x="58" y="44">700</text>
+              <text x="58" y="72.6">600</text>
+              <text x="58" y="101.1">500</text>
+              <text x="58" y="129.7">400</text>
+              <text x="58" y="158.3">300</text>
+              <text x="58" y="186.9">200</text>
+              <text x="58" y="215.4">100</text>
+              <text x="58" y="244">0</text>
+            </g>
+
+            <!-- Grupo 1: Movimiento de tierras (308 vs 330) -->
+            <rect x="116" y="152" width="54" height="88" fill="#1f2b37"/>
+            <text x="143" y="145" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1f2b37" text-anchor="middle">308</text>
+            <rect x="176" y="145.7" width="54" height="94.3" fill="#ecc63f" stroke="#171813" stroke-width="1.2"/>
+            <text x="203" y="138" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#171813" text-anchor="middle">330</text>
+            <text x="173" y="264" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#171813" text-anchor="middle">Movimiento de tierras</text>
+
+            <!-- Grupo 2: Obras civiles (462 vs 520) -->
+            <rect x="306" y="108" width="54" height="132" fill="#1f2b37"/>
+            <text x="333" y="101" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1f2b37" text-anchor="middle">462</text>
+            <rect x="366" y="91.4" width="54" height="148.6" fill="#ecc63f" stroke="#171813" stroke-width="1.2"/>
+            <text x="393" y="84" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#cb212c" text-anchor="middle">520 (+58)</text>
+            <text x="363" y="264" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#171813" text-anchor="middle">Obras civiles</text>
+
+            <!-- Grupo 3: Montaje mecánico (616 vs 616) -->
+            <rect x="496" y="64" width="54" height="176" fill="#1f2b37"/>
+            <text x="523" y="57" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1f2b37" text-anchor="middle">616</text>
+            <rect x="556" y="64" width="54" height="176" fill="#ecc63f" stroke="#171813" stroke-width="1.2"/>
+            <text x="583" y="57" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#171813" text-anchor="middle">616</text>
+            <text x="553" y="264" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#171813" text-anchor="middle">Montaje mecánico</text>
+          </svg>
+        </div>
+        <div class="figure-card__legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#1f2b37;"></span>HH presupuestadas</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ecc63f;"></span>HH al término proyectadas (EAC)</span>
+        </div>
+      </figure>
+    </section>
+
+    <section id="avance-vs-hh" class="paper-sheet">
+      <p class="sheet-kicker">CÁLCULO EN TERRENO · GUÍA 03</p>
+      <h2>Avance físico vs. HH consumidas y capacidad de cuadrilla</h2>
+      <p>Supongamos (ejemplo didáctico, Guía 03) que terreno certifica estos avances físicos: <strong>Movimiento de tierras 90 %</strong>, <strong>Obras civiles 40 %</strong> y <strong>Montaje mecánico 0 %</strong>. Al ponderar por las HH presupuestadas:</p>
+      <div class="callout">
+        <span class="callout__label">AVANCE FÍSICO PONDERADO VS. CONSUMO</span>
+        <p><code>(308 × 0,90 + 462 × 0,40 + 616 × 0) / 1.386 = 33,33 %</code> de avance físico ponderado, distinto del <strong>31,79 %</strong> de consumo de unidades respecto al EAC (<code>466 / 1.466</code>). La metodología de ponderación debe quedar definida y aprobada desde el inicio.</p>
+      </div>
+
+      <h3>Ejemplo de capacidad de cuadrilla</h3>
+      <p>Una cuadrilla de <strong>10 personas</strong> con jornada efectiva de <strong>7,7 horas</strong> por persona dispone teóricamente de <strong>77 HH por día</strong>. En cinco jornadas: <code>10 × 7,7 × 5 = 385 HH</code>. Este dato sirve para auditar si una programación de recursos es físicamente viable, pero siempre debe corregirse por ausencias, interferencias, horas indirectas y factores reales de obra.</p>
+    </section>
+
+    <section id="formulas-excel" class="paper-sheet">
+      <p class="sheet-kicker">PLANTILLA DE CONTROL EN EXCEL</p>
+      <h2>Fórmulas recomendadas para tu hoja HH_Control</h2>
+      <p>Con las columnas <strong>A</strong> (Actividad/disciplina), <strong>B</strong> (HH presupuestadas), <strong>C</strong> (HH reales) y <strong>D</strong> (HH remanentes) desde la fila 2, copia estas tres fórmulas en las columnas E, F y G:</p>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <div class="formula-box__meta">
+            <span class="formula-box__label">Columna E · HH al término (EAC)</span>
+            <code>=C2+D2</code>
+          </div>
+          <button class="formula-copy" type="button" data-copy="=C2+D2">Copiar</button>
+        </div>
+        <div class="formula-box">
+          <div class="formula-box__meta">
+            <span class="formula-box__label">Columna F · Desviación en HH (Δ HH)</span>
+            <code>=E2-B2</code>
+          </div>
+          <button class="formula-copy" type="button" data-copy="=E2-B2">Copiar</button>
+        </div>
+        <div class="formula-box">
+          <div class="formula-box__meta">
+            <span class="formula-box__label">Columna G · Desviación porcentual (Δ %)</span>
+            <code>=SI(B2=0;"";F2/B2)</code>
+          </div>
+          <button class="formula-copy" type="button" data-copy='=SI(B2=0;"";F2/B2)'>Copiar</button>
+        </div>
+      </div>
+
+      <p>En Excel en inglés usa <code>IF</code> en lugar de <code>SI</code> y coma en vez de punto y coma según tu configuración regional. Da formato de porcentaje a la columna G, trabaja sin redondear hasta el consolidado y comprueba que los totales coincidan con P6.</p>
+    </section>
+
+    <section id="alertas" class="paper-sheet">
+      <p class="sheet-kicker">SEÑALES DE GESTIÓN</p>
+      <h2>Alertas que sí aportan valor + Checklist</h2>
+      <div class="error-grid">
+        <article class="error-item">
+          <span class="error-item__stamp">ALERTA 01</span>
+          <h3>Desviación EAC positiva</h3>
+          <p>Investiga de inmediato si el sobreconsumo viene de productividad, mayores cantidades, curva de aprendizaje o retrabajos.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ALERTA 02</span>
+          <h3>HH reales inferiores a las planificadas</h3>
+          <p>No siempre es ahorro: con frecuencia delata dotación insuficiente, restricciones de acceso o avance físico por debajo del plan.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ALERTA 03</span>
+          <h3>Avance físico alto con remanentes elevadas</h3>
+          <p>Comprueba rendimientos reales y la estimación de cierre: puede existir un cuello de botella de remates o pruebas.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ALERTA 04</span>
+          <h3>Diferencias entre P6, parte diario y reporte contractual</h3>
+          <p>Concilia alcance, disciplina, calendario y fuente de recursos antes de entrar al comité semanal.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ALERTA 05</span>
+          <h3>Aumento de cantidades no aprobado</h3>
+          <p>Infórmalo como tendencia separada; nunca lo mezcles silenciosamente con el presupuesto contractual aprobado.</p>
+        </article>
+      </div>
+
+      <div class="checklist-wrap" data-checklist-id="guia-03-hh">
+        <div class="checklist-head">
+          <strong>Checklist de control semanal de HH</strong>
+          <span class="checklist-count">0 de 6 verificados</span>
+        </div>
+        <div class="checklist-bar"><div class="checklist-bar__fill"></div></div>
+        <ul class="checklist-items">
+          <li><label><input type="checkbox"><span>Solo recursos tipo Labor incluidos en el reporte de HH.</span></label></li>
+          <li><label><input type="checkbox"><span>Actual Units conciliadas con asistencia y partes diarios de terreno.</span></label></li>
+          <li><label><input type="checkbox"><span>Remaining Units proyectadas por rendimiento real (no por resta simple).</span></label></li>
+          <li><label><input type="checkbox"><span>EAC = Actual + Remaining cuadra entre P6 y Excel por disciplina.</span></label></li>
+          <li><label><input type="checkbox"><span>Avance físico reportado de forma independiente al consumo de HH.</span></label></li>
+          <li><label><input type="checkbox"><span>Desviaciones y aumentos de alcance no aprobados separados como tendencia.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-sheet paper-sheet--noche" aria-label="Siguiente paso">
+      <p class="sheet-kicker">CONTINÚA CON PRIMAVERA P6 EN OBRA</p>
+      <h2>Lleva el control de HH a tus reportes de comité</h2>
+      <div class="cta-split">
+        <div class="cta-box">
+          <div>
+            <span class="cta-box__tag">100 % GRATIS · PDF 21 PÁGINAS</span>
+            <h3>Ruta Cero en Primavera P6</h3>
+            <p>Si estás empezando en Primavera P6, construye tu primer cronograma con lógica limpia y sin errores de base.</p>
+          </div>
+          <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">PEDIR RUTA CERO GRATIS ($0)</a>
+        </div>
+        <div class="cta-box cta-box--libro">
+          <div>
+            <span class="cta-box__tag">340 PÁGINAS + KIT EXCEL v5 (13 HOJAS)</span>
+            <h3>Libro Profesional + Kit Excel v5</h3>
+            <p>Incluye plantillas Excel listas para control de HH, Curva S, 3WLA, registro de restricciones y proyección EAC.</p>
+            <div class="cta-box__price">
+              <strong data-p6-text="libro-precio-actual">$32 USD</strong>
+              <s data-p6-text="libro-precio-antes">$42 USD</s>
+            </div>
+          </div>
+          <a class="p6-btn p6-btn--blanco" data-p6-link="libro-checkout" href="https://pay.hotmart.com/R108267470I" target="_blank" rel="noopener">COMPRAR EN HOTMART</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-pager" aria-label="Navegación entre guías">
+      <a class="pager-link" href="actualizar-cronograma-primavera-p6.html">
+        <span class="pager-link__dir">← Guía anterior</span>
+        <span class="pager-link__title">Guía 02: Cómo actualizar un cronograma en Primavera P6</span>
+      </a>
+      <a class="pager-link pager-link--next" href="reprogramar-cronograma-atrasado-primavera-p6.html">
+        <span class="pager-link__dir">Siguiente guía →</span>
+        <span class="pager-link__title">Guía 04: Cómo reprogramar un cronograma atrasado en P6</span>
+      </a>
+    </nav>
+
+    <section id="referencias" class="paper-sheet">
+      <p class="sheet-kicker">SOPORTE DE INTERFAZ Y REFERENCIAS</p>
+      <h2>Si no encuentras una pestaña o un campo</h2>
+      <p>Rutas orientadas a Primavera P6 Professional de escritorio con menús en inglés. Para mostrar <em>Activity Details</em>: <strong>Project → Activities → View → Show on Bottom → Activity Details</strong>. Si falta una pestaña (<em>Status, Resources, General, Predecessors, Successors</em>), abre <strong>Layout Options → Bottom Layout Options</strong> y agrégala a <em>Display Tabs</em>. Para columnas de unidades: <strong>View → Columns</strong>.</p>
+      <div class="callout callout--nota">
+        <span class="callout__label">VALIDACIÓN Y ALCANCE</span>
+        <p>Rutas contrastadas con la ayuda oficial de Oracle para P6 Professional (versiones 23–25). Los casos numéricos (1.386 HH / 3 disciplinas) son ejemplos didácticos simulados.</p>
+      </div>
+      <ul class="ref-list">
+        <li><strong>Oracle · Enter unit information for resource assignments:</strong> <a href="https://docs.oracle.com/cd/F74771_01/English/User_Guides/p6_pro_user/enter_unit_information_for_resource_assignments.htm" target="_blank" rel="noopener">docs.oracle.com/.../enter_unit_information_for_resource_assignments.htm</a></li>
+        <li><strong>Oracle · Define activity percent complete types:</strong> <a href="https://docs.oracle.com/cd/F74771_01/English/User_Guides/p6_pro_user/define_activity_percent_complete_types.htm" target="_blank" rel="noopener">docs.oracle.com/.../define_activity_percent_complete_types.htm</a></li>
+        <li><strong>Oracle · User Guide of P6 Professional (PDF):</strong> <a href="https://docs.oracle.com/cd/F88968_01/English/User_Guides/p6_pro_user/p6_pro_user.pdf" target="_blank" rel="noopener">docs.oracle.com/.../p6_pro_user.pdf</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span><strong>Primavera P6 en Obra</strong> · Neri Peralta. Material técnico independiente para construcción y minería.</span>
+    <div class="site-footer__links">
+      <a href="../">Inicio</a>
+      <a href="./">Guías Técnicas</a>
+      <a data-p6-link="email" href="mailto:contacto.p6enobra@gmail.com" data-p6-text="contacto-email">contacto.p6enobra@gmail.com</a>
+      <a data-p6-link="instagram" href="https://www.instagram.com/primaverap6enobra/" target="_blank" rel="noopener" data-p6-text="contacto-ig">@primaverap6enobra</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>

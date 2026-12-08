@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía 02: Cómo actualizar un cronograma en Primavera P6 paso a paso · P6 en Obra</title>
+  <meta name="description" content="Procedimiento completo para actualizar un cronograma en Primavera P6 Professional v22: respaldo, Data Date, avances reales, Remaining Duration, cálculo F9 y controles clave en obra.">
+  <link rel="canonical" href="https://p6-en-obra.github.io/guias/actualizar-cronograma-primavera-p6.html">
+  <link rel="icon" href="../assets/grua.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guia.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cómo actualizar un cronograma en Primavera P6: guía paso a paso",
+    "author": { "@type": "Person", "name": "Neri Peralta" },
+    "publisher": { "@type": "Organization", "name": "Primavera P6 en Obra" },
+    "inLanguage": "es",
+    "mainEntityOfPage": "https://p6-en-obra.github.io/guias/actualizar-cronograma-primavera-p6.html"
+  }
+  </script>
+</head>
+<body>
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="dossier-nav">
+  <a class="brand-mark" href="../" aria-label="Inicio Primavera P6 en Obra">
+    <img src="../assets/grua-clara.svg" alt="" width="24" height="26">
+    <span class="brand-word">
+      <span class="brand-word__p6">P6</span>
+      <span class="brand-word__obra">en Obra</span>
+    </span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <ul class="dossier-tabs">
+      <li><a href="../#metodo">El Método</a></li>
+      <li><a href="./" class="is-active">Guías Técnicas</a></li>
+      <li><a href="../#ruta-cero">Ruta Cero</a></li>
+      <li><a href="../#libro">Libro + Kit</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="../#ruta-cero">RUTA CERO GRATIS</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div class="guide-hero__inner">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="../">Inicio</a>
+      <span>/</span>
+      <a href="./">Guías Técnicas</a>
+      <span>/</span>
+      <span>Guía 02 · Actualización F9</span>
+    </nav>
+    <span class="guide-hero__tag">GUÍA 02 · CORTE Y ACTUALIZACIÓN · PRIMAVERA P6 v22</span>
+    <h1 id="guide-title">Cómo actualizar un cronograma en Primavera P6 paso a paso</h1>
+    <p class="guide-hero__lead">La regla de la Data Date aplicada en terreno: cómo respaldar, registrar hechos comprobados, estimar duraciones remanentes y correr F9 sin maquillar el programa ni sobreescribir la línea base.</p>
+    <div class="guide-meta">
+      <span><strong>Autor:</strong> Neri Peralta</span>
+      <span><strong>Aplicación:</strong> Construcción y minería</span>
+      <span><strong>Herramienta:</strong> Primavera P6 Professional v22</span>
+      <span><strong>Lectura:</strong> 8 min</span>
+    </div>
+    <div class="guide-kpis">
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Frontera del corte</span>
+        <span class="guide-kpi__val">Data Date</span>
+        <span class="guide-kpi__note">Antes: hechos reales · Después: pronóstico pendiente</span>
+      </div>
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Caso didáctico · A200 Fundaciones</span>
+        <span class="guide-kpi__val">5 d + 6 d rem.</span>
+        <span class="guide-kpi__note">Original 8 jornadas · Terreno estima 6 pendientes</span>
+      </div>
+      <div class="guide-kpi guide-kpi--alerta">
+        <span class="guide-kpi__label">Impacto detectado en el corte</span>
+        <span class="guide-kpi__val">+3 jornadas</span>
+        <span class="guide-kpi__note">Se traslada al fin si la secuencia FS se mantiene</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="guide-shell">
+  <aside class="guide-sidebar" aria-label="Índice y acceso rápido">
+    <div class="toc-card">
+      <div class="toc-card__head">
+        <h2 class="toc-card__title">En esta guía</h2>
+        <button class="toc-toggle" type="button" aria-expanded="true">Ocultar</button>
+      </div>
+      <ol class="toc-list">
+        <li><a href="#significado" class="is-current">Qué significa actualizar</a></li>
+        <li><a href="#preparacion">Antes de comenzar</a></li>
+        <li><a href="#procedimiento">Procedimiento en 8 pasos</a></li>
+        <li><a href="#ejemplo">Ejemplo resuelto (A100–A300)</a></li>
+        <li><a href="#errores">Controles y errores frecuentes</a></li>
+        <li><a href="#checklist">Checklist del planner</a></li>
+        <li><a href="#referencias">Pestañas y referencias Oracle</a></li>
+      </ol>
+    </div>
+
+    <div class="side-guides">
+      <h2 class="side-guides__title">Todas las guías</h2>
+      <ul class="side-guides__list">
+        <li><a href="curva-s-primavera-p6-excel.html"><span class="side-guides__num">Guía 01 · Curva S</span>Curva S de HH en P6 y Excel</a></li>
+        <li><a href="actualizar-cronograma-primavera-p6.html" class="is-active"><span class="side-guides__num">Guía 02 · Corte F9</span>Actualizar un cronograma en P6</a></li>
+        <li><a href="control-horas-hombre-primavera-p6-excel.html"><span class="side-guides__num">Guía 03 · HH y EAC</span>Control de horas hombre y proyección</a></li>
+        <li><a href="reprogramar-cronograma-atrasado-primavera-p6.html"><span class="side-guides__num">Guía 04 · Recuperación</span>Reprogramar un cronograma atrasado</a></li>
+      </ul>
+    </div>
+
+    <div class="side-cta">
+      <span class="side-cta__kicker">100 % GRATIS · 21 PÁGINAS</span>
+      <p>¿Quieres practicar tu primer corte F9 paso a paso en P6? Pide gratis Ruta Cero.</p>
+      <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">IR A RUTA CERO GRATIS</a>
+    </div>
+  </aside>
+
+  <main class="guide-article">
+
+    <section id="significado" class="paper-sheet">
+      <p class="sheet-kicker">CRITERIO DE CONTROL · GUÍA 02</p>
+      <h2>¿Qué significa actualizar un programa de obra?</h2>
+      <p>Actualizar un cronograma consiste en incorporar el estado real del proyecto a una fecha de corte (<strong>Data Date</strong>) y recalcular las actividades pendientes con la lógica vigente. <span class="hl-amarillo">No equivale a sustituir la línea base aprobada</span> ni a aprobar una reprogramación contractual.</p>
+      <p>En proyectos de construcción y minería, cada dato ingresado al corte debe estar respaldado por reportes de terreno: inicio o término real de trabajos, cantidades ejecutadas, duración pendiente estimada, disponibilidad de frentes y consumo de HH.</p>
+    </section>
+
+    <section id="preparacion" class="paper-sheet">
+      <p class="sheet-kicker">PREPARACIÓN PREVIA</p>
+      <h2>Antes de comenzar: prepara un corte confiable</h2>
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">P1</span>
+            <h3 class="step-card__title">Respalda el proyecto antes de editar nada</h3>
+          </div>
+          <p>Abre el proyecto correcto y genera una copia controlada o exportación XER según tu procedimiento interno para preservar trazabilidad de auditoría.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA DE APOYO</span>
+            <span class="p6-route__path">File → Open (o Enterprise → Projects → Open Project); para XER: File → Export → Primavera PM - (XER)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Respaldo sujeto a procedimiento, versión, derechos y base de datos.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">P2</span>
+            <h3 class="step-card__title">Verifica y asigna la línea base aprobada</h3>
+          </div>
+          <p>Asegúrate de tener asignada la línea base contractual correcta como referencia de comparación, sin mezclarla con copias de trabajo.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA DE APOYO</span>
+            <span class="p6-route__path">Project → Maintain Baselines (verificar o crear); Project → Assign Baselines (elegir referencia)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> No confundas una línea base de trabajo con la línea base contractual aprobada.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">P3</span>
+            <h3 class="step-card__title">Reglas de disciplina antes de tocar actividades</h3>
+          </div>
+          <ul>
+            <li>Define una fecha de corte única y verifica que el reporte de terreno corresponda exactamente a ese día.</li>
+            <li>Revisa calendarios, restricciones y opciones de programación; no los cambies sin justificación documentada.</li>
+            <li>Separa hechos de proyecciones: <strong>Actual Start / Actual Finish</strong> son hechos cerrados; <strong>Remaining Duration</strong> es estimación pendiente.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="procedimiento" class="paper-sheet">
+      <p class="sheet-kicker">PROCEDIMIENTO EN PRIMAVERA P6 PROFESSIONAL v22</p>
+      <h2>8 pasos para ejecutar el corte sin romper la lógica</h2>
+
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Abrir Activities con el layout de seguimiento</h3>
+          </div>
+          <p>Entra a <strong>Project → Activities</strong> y muestra como mínimo: Activity ID, Activity Name, Original Duration, Remaining Duration, Actual Start, Actual Finish, Activity % Complete, Start, Finish y Total Float.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → tabla superior → View → Columns</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Configura columnas de seguimiento y confirma con OK.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Seleccionar las actividades afectadas por el corte</h3>
+          </div>
+          <p>Filtra actividades que debían haber iniciado, progresado o terminado hasta el corte. Complementa con reportes de terreno para detectar trabajos ejecutados fuera de secuencia. <em>Progress Spotlight</em> ayuda a resaltar el periodo, pero no reemplaza el levantamiento real.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → View → Filters (opcional: View → Progress Spotlight)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Define el periodo de corte, filtra el alcance y contrasta con el parte diario.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Registrar inicios y términos reales</h3>
+          </div>
+          <p>En <strong>Activity Details → Status</strong>, marca <em>Started</em> y registra <em>Actual Start</em> únicamente si la actividad realmente comenzó. Si terminó, marca <em>Finished</em> y registra <em>Actual Finish</em>. Si no se ha ejecutado, déjala <em>Not Started</em>: nunca pongas fechas reales por compromiso.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → selecciona actividad → View → Show on Bottom → Activity Details → Status</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Activa Started/Finished según corresponda y confirma que ninguna fecha real quede posterior al corte.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">04</span>
+            <h3 class="step-card__title">Actualizar el trabajo pendiente (Remaining Duration)</h3>
+          </div>
+          <p>Para actividades <em>In Progress</em> ingresa una <strong>Remaining Duration</strong> realista basada en rendimiento y frentes pendientes. Si usas <em>Physical % Complete</em>, sustenta el porcentaje físico con cantidades medibles; si usas <em>Duration</em> o <em>Units</em>, entiende primero su fórmula. No sustituyas avance físico por porcentaje de HH consumidas.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → Status → Remaining Duration (y General → Percent Complete Type = Physical → Status → Physical %)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Introduce la duración remanente estimada por terreno; no cambies el tipo de porcentaje de forma indiscriminada.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">05</span>
+            <h3 class="step-card__title">Actualizar recursos y horas hombre</h3>
+          </div>
+          <p>Si controlas recursos, abre <strong>Activity Details → Resources</strong> para actualizar <em>Actual Units</em> y <em>Remaining Units</em> de cada asignación contra partes diarios y planillas de HH, cuidando el <em>Duration Type</em> y <em>% Complete Type</em> para evitar recálculos inesperados.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Activity Details → Resources (Actual Units / Remaining Units); General → Duration Type / Percent Complete Type</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Registra HH reales y remanentes por recurso Labor y comprueba el efecto de recálculos.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">06</span>
+            <h3 class="step-card__title">Programar con una Data Date explícita (F9)</h3>
+          </div>
+          <p>Presiona <strong>F9</strong> (<em>Tools → Schedule</em>), fija la nueva Data Date y revisa <strong>Options</strong> antes de ejecutar. La Data Date marca la frontera entre progreso registrado y trabajo restante. Mantén consistente tu regla de <em>Retained Logic</em> o <em>Progress Override</em> y revisa cualquier actividad fuera de secuencia.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Tools → Schedule (F9) → Current Data Date → Options → Schedule</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Si el parte cubre toda la jornada, programa desde el inicio del periodo siguiente. Revisa <em>Out-of-Sequence Progress</em> y registra las opciones usadas.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">07</span>
+            <h3 class="step-card__title">Analizar el cronograma actualizado</h3>
+          </div>
+          <p>Compara el término pronosticado contra la línea base, revisa <em>Total Float</em>, ruta crítica, hitos contractuales, restricciones y actividades abiertas (sin predecesor o sucesor). Investiga cualquier salto de fecha que no venga de avance, rendimiento o lógica real.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">View → Columns (Total Float, Start/Finish y campos BL); Activity Details → Relationships / Predecessors / Successors</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Compara contra la BL asignada y rastrea qué vínculo o restricción impulsa cada hito.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">08</span>
+            <h3 class="step-card__title">Emitir un reporte de control trazable</h3>
+          </div>
+          <p>Documenta Data Date, versión, fuente de avances, hitos afectados, cambios de duración remanente, variaciones de HH, restricciones críticas y decisiones requeridas. Conserva el respaldo anterior para auditoría.</p>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → View → Columns → File → Export → Spreadsheet (XLSX)</span>
+            <span class="p6-route__check"><strong>Acción:</strong> Conserva ID, Data Date, layout y registro de opciones junto al reporte emitido.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ejemplo" class="paper-sheet">
+      <p class="sheet-kicker">EJEMPLO DIDÁCTICO · GUÍA 02</p>
+      <h2>Ejemplo resuelto: tres actividades vinculadas Fin-Inicio</h2>
+      <p>Caso didáctico con calendario de 5 jornadas por semana, sin feriados, corte al cierre del <strong>viernes 16 de octubre de 2026</strong> y secuencia estricta Finish-to-Start (A → B → C) sin lag:</p>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 02 · TABLA 01</span>
+            <h3 class="data-card__title">Estado de las actividades al corte</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Corte: viernes 16 de octubre de 2026</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Actividad</th>
+                <th class="num">Duración original</th>
+                <th>Estado al corte</th>
+                <th class="num">Remanente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>A100</td><td>Excavación</td><td class="num">5 jornadas</td><td>Finalizada: 09-oct</td><td class="num">0 jornadas</td></tr>
+              <tr class="is-highlight"><td>A200</td><td>Fundaciones</td><td class="num">8 jornadas</td><td>Iniciada: 12-oct</td><td class="num is-delta">6 jornadas</td></tr>
+              <tr><td>A300</td><td>Montaje</td><td class="num">6 jornadas</td><td>Sin iniciar</td><td class="num">6 jornadas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">Fundaciones: 5 jornadas transcurridas; terreno estima 6 pendientes (3 más que las 3 previstas por duración original). Ejemplo simplificado, no equivale a una ejecución directa en P6.</div>
+      </div>
+
+      <figure class="figure-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 02 · FIGURA 01</span>
+            <h3 class="data-card__title">Jornadas transcurridas y remanentes estimadas por actividad</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Barras por número de jornadas</span>
+        </div>
+        <div class="figure-card__canvas">
+          <svg class="figure-card__svg" viewBox="0 0 680 250" role="img" aria-label="Barras horizontales de jornadas: Excavación 5 transcurridas; Fundaciones 5 transcurridas más 6 remanentes igual a 11; Montaje 6 remanentes">
+            <!-- Guías verticales (0 a 11 jornadas; x = 140 + j * 45) -->
+            <g stroke="#e6e2d8" stroke-width="1">
+              <line x1="140" y1="24" x2="140" y2="196"/>
+              <line x1="185" y1="24" x2="185" y2="196"/>
+              <line x1="230" y1="24" x2="230" y2="196"/>
+              <line x1="275" y1="24" x2="275" y2="196"/>
+              <line x1="320" y1="24" x2="320" y2="196"/>
+              <line x1="365" y1="24" x2="365" y2="196"/>
+              <line x1="410" y1="24" x2="410" y2="196"/>
+              <line x1="455" y1="24" x2="455" y2="196"/>
+              <line x1="500" y1="24" x2="500" y2="196"/>
+              <line x1="545" y1="24" x2="545" y2="196"/>
+              <line x1="590" y1="24" x2="590" y2="196"/>
+              <line x1="635" y1="24" x2="635" y2="196"/>
+            </g>
+            <line x1="140" y1="196" x2="640" y2="196" stroke="#171813" stroke-width="1.5"/>
+
+            <!-- Etiquetas de actividades -->
+            <g font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#171813" text-anchor="end">
+              <text x="128" y="57">Excavación</text>
+              <text x="128" y="114">Fundaciones</text>
+              <text x="128" y="171">Montaje</text>
+            </g>
+
+            <!-- A100: 5 transcurridas -->
+            <rect x="140" y="34" width="225" height="34" fill="#1f2b37"/>
+            <text x="252.5" y="56" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#f6f3ec" text-anchor="middle">5</text>
+
+            <!-- A200: 5 transcurridas + 6 remanentes -->
+            <rect x="140" y="91" width="225" height="34" fill="#1f2b37"/>
+            <text x="252.5" y="113" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#f6f3ec" text-anchor="middle">5</text>
+            <rect x="365" y="91" width="270" height="34" fill="#ecc63f" stroke="#171813" stroke-width="1.2"/>
+            <text x="500" y="113" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#171813" text-anchor="middle">6 (+3 d)</text>
+
+            <!-- A300: 6 remanentes -->
+            <rect x="140" y="148" width="270" height="34" fill="#ecc63f" stroke="#171813" stroke-width="1.2"/>
+            <text x="275" y="170" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#171813" text-anchor="middle">6</text>
+
+            <!-- Escala eje X -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5954" text-anchor="middle">
+              <text x="140" y="216">0</text><text x="185" y="216">1</text><text x="230" y="216">2</text>
+              <text x="275" y="216">3</text><text x="320" y="216">4</text><text x="365" y="216">5</text>
+              <text x="410" y="216">6</text><text x="455" y="216">7</text><text x="500" y="216">8</text>
+              <text x="545" y="216">9</text><text x="590" y="216">10</text><text x="635" y="216">11</text>
+            </g>
+            <text x="388" y="238" font-family="Inter, sans-serif" font-size="12" fill="#5a5954" text-anchor="middle">Número de jornadas por actividad (barras no representan fechas calendario)</text>
+          </svg>
+        </div>
+        <div class="figure-card__legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#1f2b37;"></span>Jornadas transcurridas al corte</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ecc63f;"></span>Jornadas restantes estimadas</span>
+        </div>
+      </figure>
+
+      <p>La actividad <strong>A200 Fundaciones</strong> llevaba 5 jornadas ejecutadas al corte. Con la duración original de 8 jornadas quedarían 3, pero el equipo de obra estima <strong>6 jornadas efectivas pendientes</strong>. Existe por tanto una desviación de <strong>3 jornadas</strong> que puede trasladarse al término del proyecto si la secuencia continúa siendo estrictamente Fin-Inicio. La fecha exacta debe obtenerse al ejecutar F9 en P6 considerando calendario y horas de corte.</p>
+    </section>
+
+    <section id="errores" class="paper-sheet">
+      <p class="sheet-kicker">CONTROL DE CALIDAD</p>
+      <h2>Controles y errores frecuentes al actualizar</h2>
+      <div class="error-grid">
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 01</span>
+          <h3>Cambiar la fecha final manualmente sin revisar Remaining Duration y relaciones</h3>
+          <p class="error-item__fix"><strong>Control:</strong> Programa siempre con F9 y rastrea la lógica que impulsa la fecha de término.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 02</span>
+          <h3>Dejar fechas Actual posteriores a la Data Date</h3>
+          <p class="error-item__fix"><strong>Control:</strong> Corrige la fecha de corte o la fecha real antes de emitir el cronograma.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 03</span>
+          <h3>Tratar «Update Progress» o «Apply Actuals» como si registraran la realidad automáticamente</h3>
+          <p class="error-item__fix"><strong>Control:</strong> Para reportes oficiales, ingresa únicamente hechos comprobados en terreno.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 04</span>
+          <h3>Actualizar Activity % Complete sin entender si es Physical, Duration o Units</h3>
+          <p class="error-item__fix"><strong>Control:</strong> Verifica en <em>Activity Details → General</em> el tipo de porcentaje configurado antes de editar.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 05</span>
+          <h3>Sobreescribir la línea base para ocultar desviaciones</h3>
+          <p class="error-item__fix"><strong>Control:</strong> Preserva la línea base aprobada y separa el forecast de cualquier reprogramación contractual.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="checklist" class="paper-sheet">
+      <p class="sheet-kicker">VERIFICACIÓN FINAL</p>
+      <h2>Checklist del responsable de planificación</h2>
+      <div class="checklist-wrap" data-checklist-id="guia-02-actualizar">
+        <div class="checklist-head">
+          <strong>Marca cada punto antes de emitir tu corte</strong>
+          <span class="checklist-count">0 de 7 verificados</span>
+        </div>
+        <div class="checklist-bar"><div class="checklist-bar__fill"></div></div>
+        <ul class="checklist-items">
+          <li><label><input type="checkbox"><span>Data Date validada y consistente con el reporte de terreno.</span></label></li>
+          <li><label><input type="checkbox"><span>Actual Start y Actual Finish sustentados con evidencia real.</span></label></li>
+          <li><label><input type="checkbox"><span>Remaining Duration estimada por terreno (no por simple resta mecánica).</span></label></li>
+          <li><label><input type="checkbox"><span>HH reales y remanentes conciliadas con partes diarios.</span></label></li>
+          <li><label><input type="checkbox"><span>F9 ejecutado con opciones de programación registradas (Retained Logic / Progress Override).</span></label></li>
+          <li><label><input type="checkbox"><span>Desviaciones de hitos y ruta crítica revisadas contra la línea base.</span></label></li>
+          <li><label><input type="checkbox"><span>Versión anterior respaldada antes de editar.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-sheet paper-sheet--noche" aria-label="Siguiente paso">
+      <p class="sheet-kicker">CONTINÚA CON PRIMAVERA P6 EN OBRA</p>
+      <h2>Domina cortes F9 reales y reportes de comité</h2>
+      <div class="cta-split">
+        <div class="cta-box">
+          <div>
+            <span class="cta-box__tag">100 % GRATIS · PDF 21 PÁGINAS</span>
+            <h3>Ruta Cero en Primavera P6</h3>
+            <p>Empieza desde cero con un proyecto guiado en P6 hasta guardar tu primera línea base y ejecutar el corte inicial.</p>
+          </div>
+          <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">PEDIR RUTA CERO GRATIS ($0)</a>
+        </div>
+        <div class="cta-box cta-box--libro">
+          <div>
+            <span class="cta-box__tag">340 PÁGINAS + KIT EXCEL v5 (13 HOJAS)</span>
+            <h3>Libro Profesional + Kit Excel v5</h3>
+            <p>Profundiza en cortes semanales, auditoría de ruta crítica, control de HH, forecast y gestión en construcción y minería.</p>
+            <div class="cta-box__price">
+              <strong data-p6-text="libro-precio-actual">$32 USD</strong>
+              <s data-p6-text="libro-precio-antes">$42 USD</s>
+            </div>
+          </div>
+          <a class="p6-btn p6-btn--blanco" data-p6-link="libro-checkout" href="https://pay.hotmart.com/R108267470I" target="_blank" rel="noopener">COMPRAR EN HOTMART</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-pager" aria-label="Navegación entre guías">
+      <a class="pager-link" href="curva-s-primavera-p6-excel.html">
+        <span class="pager-link__dir">← Guía anterior</span>
+        <span class="pager-link__title">Guía 01: Curva S de HH en Primavera P6 y Excel</span>
+      </a>
+      <a class="pager-link pager-link--next" href="control-horas-hombre-primavera-p6-excel.html">
+        <span class="pager-link__dir">Siguiente guía →</span>
+        <span class="pager-link__title">Guía 03: Control de horas hombre en P6 y Excel</span>
+      </a>
+    </nav>
+
+    <section id="referencias" class="paper-sheet">
+      <p class="sheet-kicker">SOPORTE DE INTERFAZ Y REFERENCIAS</p>
+      <h2>Si no encuentras una pestaña o un campo</h2>
+      <p>Las rutas corresponden a Primavera P6 Professional de escritorio con menús en inglés (no a P6 EPPM Web). Para mostrar <em>Activity Details</em>: <strong>Project → Activities → View → Show on Bottom → Activity Details</strong>. Si falta alguna pestaña (<em>Status, Resources, General, Predecessors</em> o <em>Successors</em>), abre <strong>Layout Options → Bottom Layout Options</strong> y agrégala a <em>Display Tabs</em>. Antes de editar, guarda un layout de trabajo.</p>
+      <div class="callout callout--nota">
+        <span class="callout__label">VALIDACIÓN Y ALCANCE</span>
+        <p>Rutas contrastadas con la ayuda oficial de Oracle para P6 Professional (versiones 23–25). Pueden existir diferencias menores en v22 según build, permisos y layout. Los casos numéricos son ejemplos didácticos simulados.</p>
+      </div>
+      <ul class="ref-list">
+        <li><strong>Oracle · Updating Projects (P6 Professional):</strong> <a href="https://docs.oracle.com/cd/F74771_01/English/User_Guides/p6_pro_user/updatingprojects.htm" target="_blank" rel="noopener">docs.oracle.com/.../updatingprojects.htm</a></li>
+        <li><strong>Oracle · Update progress for individual activities (User Guide PDF):</strong> <a href="https://docs.oracle.com/cd/F88968_01/English/User_Guides/p6_pro_user/p6_pro_user.pdf" target="_blank" rel="noopener">docs.oracle.com/.../p6_pro_user.pdf</a></li>
+        <li><strong>Oracle · Baselines (P6 Professional):</strong> <a href="https://docs.oracle.com/cd/F25600_01/client_help/en_US/create_a_baseline.htm" target="_blank" rel="noopener">docs.oracle.com/.../create_a_baseline.htm</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span><strong>Primavera P6 en Obra</strong> · Neri Peralta. Material técnico independiente para construcción y minería.</span>
+    <div class="site-footer__links">
+      <a href="../">Inicio</a>
+      <a href="./">Guías Técnicas</a>
+      <a data-p6-link="email" href="mailto:contacto.p6enobra@gmail.com" data-p6-text="contacto-email">contacto.p6enobra@gmail.com</a>
+      <a data-p6-link="instagram" href="https://www.instagram.com/primaverap6enobra/" target="_blank" rel="noopener" data-p6-text="contacto-ig">@primaverap6enobra</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>

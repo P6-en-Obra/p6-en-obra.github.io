@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía 01: Cómo crear una Curva S de horas hombre en Primavera P6 y Excel · P6 en Obra</title>
+  <meta name="description" content="Guía técnica paso a paso para obtener horas hombre desde Primavera P6 Professional v22, organizarlas en Excel y construir una Curva S planificada vs. real en construcción y minería.">
+  <link rel="canonical" href="https://p6-en-obra.github.io/guias/curva-s-primavera-p6-excel.html">
+  <link rel="icon" href="../assets/grua.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guia.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cómo crear una Curva S de horas hombre en Primavera P6 y Excel: guía paso a paso",
+    "author": { "@type": "Person", "name": "Neri Peralta" },
+    "publisher": { "@type": "Organization", "name": "Primavera P6 en Obra" },
+    "inLanguage": "es",
+    "mainEntityOfPage": "https://p6-en-obra.github.io/guias/curva-s-primavera-p6-excel.html"
+  }
+  </script>
+</head>
+<body>
+
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="dossier-nav">
+  <a class="brand-mark" href="../" aria-label="Inicio Primavera P6 en Obra">
+    <img src="../assets/grua-clara.svg" alt="" width="24" height="26">
+    <span class="brand-word">
+      <span class="brand-word__p6">P6</span>
+      <span class="brand-word__obra">en Obra</span>
+    </span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <ul class="dossier-tabs">
+      <li><a href="../#metodo">El Método</a></li>
+      <li><a href="./" class="is-active">Guías Técnicas</a></li>
+      <li><a href="../#ruta-cero">Ruta Cero</a></li>
+      <li><a href="../#libro">Libro + Kit</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="../#ruta-cero">RUTA CERO GRATIS</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div class="guide-hero__inner">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="../">Inicio</a>
+      <span>/</span>
+      <a href="./">Guías Técnicas</a>
+      <span>/</span>
+      <span>Guía 01 · Curva S</span>
+    </nav>
+    <span class="guide-hero__tag">GUÍA 01 · CONTROL DE AVANCE · PRIMAVERA P6 v22 + EXCEL</span>
+    <h1 id="guide-title">Cómo crear una Curva S de horas hombre en Primavera P6 y Excel</h1>
+    <p class="guide-hero__lead">Aprende a extraer la distribución semanal de horas hombre (HH) desde Primavera P6 Professional, organizar los datos en Excel y graficar la Curva S planificada vs. real sin confundir consumo de recursos con avance físico.</p>
+    <div class="guide-meta">
+      <span><strong>Autor:</strong> Neri Peralta</span>
+      <span><strong>Aplicación:</strong> Construcción y minería</span>
+      <span><strong>Herramientas:</strong> Primavera P6 Professional v22 + Excel</span>
+      <span><strong>Lectura:</strong> 7 min</span>
+    </div>
+    <div class="guide-kpis">
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Caso didáctico · Presupuesto</span>
+        <span class="guide-kpi__val">800 HH</span>
+        <span class="guide-kpi__note">Horizonte de 6 semanas (S1 a S6)</span>
+      </div>
+      <div class="guide-kpi">
+        <span class="guide-kpi__label">Corte semana 3 (Plan vs. Real)</span>
+        <span class="guide-kpi__val">380 vs. 340 HH</span>
+        <span class="guide-kpi__note">47,5 % planificado frente a 42,5 % consumido</span>
+      </div>
+      <div class="guide-kpi guide-kpi--alerta">
+        <span class="guide-kpi__label">Desviación al corte S3</span>
+        <span class="guide-kpi__val">-40 HH (-5 pp)</span>
+        <span class="guide-kpi__note">Menor consumo: no demuestra avance ni atraso por sí solo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="guide-shell">
+  <aside class="guide-sidebar" aria-label="Índice y acceso rápido">
+    <div class="toc-card">
+      <div class="toc-card__head">
+        <h2 class="toc-card__title">En esta guía</h2>
+        <button class="toc-toggle" type="button" aria-expanded="true">Ocultar</button>
+      </div>
+      <ol class="toc-list">
+        <li><a href="#que-es" class="is-current">Qué es una Curva S de HH</a></li>
+        <li><a href="#requisitos">1. Qué información necesitas</a></li>
+        <li><a href="#visualizar-p6">2. Visualizar HH en Primavera P6</a></li>
+        <li><a href="#tabla-excel">3. Organizar la tabla en Excel</a></li>
+        <li><a href="#formulas">4. Calcular HH acumuladas</a></li>
+        <li><a href="#construir-curva">5. Construir el gráfico en Excel</a></li>
+        <li><a href="#hh-reales">6. Incorporar HH reales (Corte S3)</a></li>
+        <li><a href="#errores">7. Errores frecuentes</a></li>
+        <li><a href="#aplicacion">8. Aplicación y checklist</a></li>
+      </ol>
+    </div>
+
+    <div class="side-guides">
+      <h2 class="side-guides__title">Todas las guías</h2>
+      <ul class="side-guides__list">
+        <li><a href="curva-s-primavera-p6-excel.html" class="is-active"><span class="side-guides__num">Guía 01 · Curva S</span>Curva S de HH en P6 y Excel</a></li>
+        <li><a href="actualizar-cronograma-primavera-p6.html"><span class="side-guides__num">Guía 02 · Corte F9</span>Actualizar un cronograma en P6</a></li>
+        <li><a href="control-horas-hombre-primavera-p6-excel.html"><span class="side-guides__num">Guía 03 · HH y EAC</span>Control de horas hombre y proyección</a></li>
+        <li><a href="reprogramar-cronograma-atrasado-primavera-p6.html"><span class="side-guides__num">Guía 04 · Recuperación</span>Reprogramar un cronograma atrasado</a></li>
+      </ul>
+    </div>
+
+    <div class="side-cta">
+      <span class="side-cta__kicker">100 % GRATIS · 21 PÁGINAS</span>
+      <p>¿Partes desde cero en Primavera P6? Recibe gratis Ruta Cero en tu correo y arma tu primer corte.</p>
+      <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">IR A RUTA CERO GRATIS</a>
+    </div>
+  </aside>
+
+  <main class="guide-article">
+
+    <section id="que-es" class="paper-sheet">
+      <p class="sheet-kicker">FUNDAMENTO TÉCNICO · GUÍA 01</p>
+      <h2>¿Qué es una Curva S de horas hombre en Primavera P6?</h2>
+      <p>La Curva S es una herramienta utilizada en planificación y control de proyectos para representar gráficamente la distribución acumulada de recursos, cantidades o avances durante la ejecución de una obra.</p>
+      <p>En proyectos de construcción y minería, una de sus aplicaciones más importantes es el seguimiento de las <strong>horas hombre (HH)</strong>, porque permite visualizar cómo se concentra la carga de trabajo a lo largo del cronograma. Al integrar Primavera P6 con Excel puedes construir gráficos de control que facilitan detectar desviaciones, evaluar dotación y emitir reportes semanales claros.</p>
+      <div class="callout">
+        <span class="callout__label">CRITERIO TÉCNICO</span>
+        <p>Las horas hombre deben estar asociadas exclusivamente a recursos de tipo <strong>Labor</strong>. Nunca sumes indiscriminadamente horas de equipos (<em>Nonlabor</em>), materiales (<em>Material</em>) y personal para construir una curva de HH.</p>
+      </div>
+    </section>
+
+    <section id="requisitos" class="paper-sheet">
+      <p class="sheet-kicker">PASO PREVIO</p>
+      <h2>1. Qué información necesitas antes de empezar</h2>
+      <p>Antes de extraer datos hacia Excel, asegúrate de disponer de un cronograma estructurado en Primavera P6 Professional con estos siete elementos:</p>
+      <ul>
+        <li>Actividades y sus relaciones lógicas.</li>
+        <li>Fechas de inicio y término programadas.</li>
+        <li>Calendarios de trabajo consistentes.</li>
+        <li>Recursos de tipo <strong>Labor</strong> asignados a las actividades.</li>
+        <li>Horas hombre presupuestadas o planificadas.</li>
+        <li>Una línea base aprobada, cuando corresponda.</li>
+        <li>Fecha de corte (<em>Data Date</em>) definida para los informes de seguimiento.</li>
+      </ul>
+
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">V1</span>
+            <h3 class="step-card__title">Verifica columnas y asignaciones del cronograma</h3>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Project → Activities → View → Columns; View → Show on Bottom → Activity Details → Resources</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> ID y nombre de actividades, fechas, duración, WBS y asignaciones de recursos antes de construir el reporte.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">V2</span>
+            <h3 class="step-card__title">Confirma que el recurso sea tipo Labor</h3>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Enterprise → Resources → selecciona un recurso → Resource Details → General</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> Confirma que el tipo sea <strong>Labor</strong>; excluye <em>Nonlabor</em> y <em>Material</em> al obtener HH de mano de obra.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">V3</span>
+            <h3 class="step-card__title">Unifica el formato de unidades de tiempo</h3>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">RUTA EN P6</span>
+            <span class="p6-route__path">Edit → User Preferences → Time Units</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> Comprueba el formato <strong>Hours</strong> para las unidades y la visualización de unidades/tiempo para que proyecto y reportes sean coherentes.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="visualizar-p6" class="paper-sheet">
+      <p class="sheet-kicker">EXTRACCIÓN EN PRIMAVERA P6 PROFESSIONAL</p>
+      <h2>2. Visualizar las HH distribuidas en Primavera P6</h2>
+      <p>Primavera P6 permite consultar la distribución temporal de las unidades de recursos por dos vías complementarias.</p>
+
+      <div class="step-stack">
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">A</span>
+            <h3 class="step-card__title">Procedimiento A: Activity Usage Spreadsheet</h3>
+          </div>
+          <ol>
+            <li>Abre el proyecto en Primavera P6 Professional e ingresa a <strong>Project → Activities</strong>.</li>
+            <li>Activa <strong>View → Show on Bottom → Activity Usage Spreadsheet</strong>.</li>
+            <li>En el panel de distribución abre <strong>Display Options</strong> (o clic derecho) y elige <strong>Spreadsheet Fields → Customize</strong>.</li>
+            <li>Selecciona los campos de HH necesarios: <em>Budgeted/Planned Labor Units</em>, <em>Actual Labor Units</em> y <em>Remaining Labor Units</em>, según tu edición.</li>
+            <li>Sobre la escala temporal haz clic derecho → <strong>Timescale</strong> y elige semanas o meses según tu frecuencia de control.</li>
+            <li>Revisa que las unidades estén en horas, el horizonte incluya todas las actividades y la selección corresponda al alcance analizado.</li>
+          </ol>
+          <div class="p6-route">
+            <span class="p6-route__tag">CONTROL EN OBRA</span>
+            <span class="p6-route__path">El Activity Usage Spreadsheet muestra la distribución por periodo para consulta.</span>
+            <span class="p6-route__check"><strong>Atención:</strong> No lo interpretes como un editor directo de distribuciones temporales; los nombres de campos pueden variar por versión y permisos.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">B</span>
+            <h3 class="step-card__title">Procedimiento B: Resource Assignments</h3>
+          </div>
+          <ol>
+            <li>Ingresa a <strong>Project → Resource Assignments</strong>.</li>
+            <li>Identifica las asignaciones de recursos <strong>Labor</strong> correspondientes al proyecto.</li>
+            <li>Configura las unidades distribuidas por periodo y la escala temporal requerida.</li>
+            <li>Selecciona las filas que necesitas trasladar y usa <strong>Edit → Copy</strong>.</li>
+            <li>Abre Excel y pega la información copiada (copiar hacia Excel no modifica el cronograma original).</li>
+          </ol>
+          <div class="p6-route">
+            <span class="p6-route__tag">REVISIÓN POR ESPECIALIDAD</span>
+            <span class="p6-route__path">Project → Activities → View → Show on Bottom → Resource Usage Spreadsheet</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> Agrupa por recurso para contrastar el reparto semanal por especialidad y evitar contabilizar dos veces las mismas asignaciones.</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__head">
+            <span class="step-card__num">C</span>
+            <h3 class="step-card__title">Diferencia entre copiar la matriz y exportar XLSX</h3>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">COPIAR MATRIZ</span>
+            <span class="p6-route__path">Activity Usage Spreadsheet → seleccionar celdas de periodos → Edit → Copy (Ctrl+C) → Excel → Pegar</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> Traslada la matriz temporal visible tal cual; comprueba encabezados, fechas y sumas por periodo después de pegar.</span>
+          </div>
+          <div class="p6-route">
+            <span class="p6-route__tag">EXPORTAR XLSX</span>
+            <span class="p6-route__path">File → Export → Spreadsheet (XLSX) → seleccionar área o plantilla → proyecto → Finish</span>
+            <span class="p6-route__check"><strong>Qué revisar:</strong> El asistente XLSX exporta campos configurados; no asumas que reproducirá automáticamente la matriz temporal del <em>Activity Usage Spreadsheet</em>.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tabla-excel" class="paper-sheet">
+      <p class="sheet-kicker">EJEMPLO DIDÁCTICO · GUÍA 01</p>
+      <h2>3. Organizar la información en Excel</h2>
+      <p>Una vez obtenidos los datos desde P6, arma una tabla con las HH planificadas por periodo. Consideremos un <span class="hl-amarillo">ejemplo didáctico de construcción minera con 800 HH</span> distribuidas en 6 semanas:</p>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 01 · TABLA 01 / PLANIFICACIÓN</span>
+            <h3 class="data-card__title">Distribución semanal de horas hombre</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Presupuesto: 800 HH · 6 semanas</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th class="num">HH planificadas</th>
+                <th class="num">HH acumuladas</th>
+                <th class="num">% HH acumuladas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Semana 1</td><td class="num">80</td><td class="num">80</td><td class="num">10,0 %</td></tr>
+              <tr><td>Semana 2</td><td class="num">120</td><td class="num">200</td><td class="num">25,0 %</td></tr>
+              <tr><td>Semana 3</td><td class="num">180</td><td class="num">380</td><td class="num">47,5 %</td></tr>
+              <tr><td>Semana 4</td><td class="num">220</td><td class="num">600</td><td class="num">75,0 %</td></tr>
+              <tr><td>Semana 5</td><td class="num">160</td><td class="num">760</td><td class="num">95,0 %</td></tr>
+              <tr class="is-highlight"><td>Semana 6</td><td class="num">40</td><td class="num">800</td><td class="num">100,0 %</td></tr>
+              <tr class="is-total"><td>TOTAL PRESUPUESTADO</td><td class="num">800 HH</td><td class="num">800 HH</td><td class="num">100,0 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">Nota (Guía 01, ejemplo didáctico): el porcentaje de HH planificadas acumuladas no equivale a avance físico ejecutado.</div>
+      </div>
+
+      <p>La distribución no tiene por qué ser uniforme: depende de las actividades, la dotación, los calendarios y la secuencia constructiva. En una obra real, los picos suelen coincidir con montaje estructural, obras civiles intensivas o instalaciones electromecánicas.</p>
+    </section>
+
+    <section id="formulas" class="paper-sheet">
+      <p class="sheet-kicker">FÓRMULAS EN EXCEL</p>
+      <h2>4. Calcular las HH acumuladas y el porcentaje</h2>
+      <p>Organiza tus columnas así: <strong>Columna A</strong> (Semana), <strong>Columna B</strong> (HH planificadas), <strong>Columna C</strong> (HH acumuladas) y <strong>Columna D</strong> (Porcentaje acumulado). Si la Semana 1 está en la fila 2, ingresa estas dos fórmulas y arrástralas hasta la última semana:</p>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <div class="formula-box__meta">
+            <span class="formula-box__label">Celda C2 · HH acumuladas por semana</span>
+            <code>=SUMA($B$2:B2)</code>
+          </div>
+          <button class="formula-copy" type="button" data-copy="=SUMA($B$2:B2)">Copiar</button>
+        </div>
+        <div class="formula-box">
+          <div class="formula-box__meta">
+            <span class="formula-box__label">Celda D2 · Porcentaje acumulado del presupuesto</span>
+            <code>=C2/SUMA($B$2:$B$7)</code>
+          </div>
+          <button class="formula-copy" type="button" data-copy="=C2/SUMA($B$2:$B$7)">Copiar</button>
+        </div>
+      </div>
+
+      <p>Da formato de porcentaje a la columna D y comprueba que el acumulado final cierre en <strong>800 HH</strong> y <strong>100 %</strong>. Si trabajas con Excel en inglés, reemplaza <code>SUMA</code> por <code>SUM</code>.</p>
+    </section>
+
+    <section id="construir-curva" class="paper-sheet">
+      <p class="sheet-kicker">GRÁFICO EN EXCEL</p>
+      <h2>5. Construir la Curva S en Excel</h2>
+      <ol>
+        <li>Selecciona las columnas de <strong>Semana</strong> y <strong>HH acumuladas</strong>.</li>
+        <li>Ingresa a <strong>Insertar → Gráficos → Línea</strong> y elige un gráfico de <strong>líneas con marcadores</strong>.</li>
+        <li>Asigna el título <em>Curva S de Horas Hombre Planificadas</em>.</li>
+        <li>Identifica el eje horizontal como <em>Semanas</em> y el vertical como <em>HH acumuladas</em>.</li>
+        <li>Ajusta escalas y formato para que las pendientes de mayor carga (en este caso, semanas 3 y 4) se lean de un vistazo.</li>
+      </ol>
+    </section>
+
+    <section id="hh-reales" class="paper-sheet">
+      <p class="sheet-kicker">SEGUIMIENTO · CORTE SEMANA 3</p>
+      <h2>6. Incorporar las HH reales y leer la desviación</h2>
+      <p>Supongamos que cerramos el tercer corte semanal (ejemplo didáctico, Guía 01). Los registros validados de terreno muestran este consumo acumulado:</p>
+
+      <div class="data-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 01 · TABLA 02 / SEGUIMIENTO</span>
+            <h3 class="data-card__title">HH planificadas versus HH reales (Corte S3)</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Presupuesto global: 800 HH</span>
+        </div>
+        <div class="table-scroll">
+          <table class="p6-table">
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th class="num">HH planificadas</th>
+                <th class="num">HH reales</th>
+                <th class="num">Plan acumuladas</th>
+                <th class="num">Reales acumuladas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Semana 1</td><td class="num">80</td><td class="num">70</td><td class="num">80</td><td class="num">70</td></tr>
+              <tr><td>Semana 2</td><td class="num">120</td><td class="num">110</td><td class="num">200</td><td class="num">180</td></tr>
+              <tr class="is-highlight"><td>Semana 3 (Corte)</td><td class="num">180</td><td class="num">160</td><td class="num">380</td><td class="num">340</td></tr>
+              <tr><td>Semana 4</td><td class="num">220</td><td class="num">—</td><td class="num">600</td><td class="num">—</td></tr>
+              <tr><td>Semana 5</td><td class="num">160</td><td class="num">—</td><td class="num">760</td><td class="num">—</td></tr>
+              <tr><td>Semana 6</td><td class="num">40</td><td class="num">—</td><td class="num">800</td><td class="num">—</td></tr>
+              <tr class="is-total"><td>TOTAL AL CORTE S3</td><td class="num">380 HH</td><td class="num">340 HH</td><td class="num">380 HH</td><td class="num is-delta">-40 HH (-5 pp)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-card__foot">La serie real debe detenerse en la fecha de corte (S3) y nunca proyectarse como dato real hacia S4–S6.</div>
+      </div>
+
+      <figure class="figure-card">
+        <div class="data-card__head">
+          <div>
+            <span class="data-card__badge">GUÍA 01 · FIGURA 01 / CURVA S</span>
+            <h3 class="data-card__title">HH acumuladas: planificadas vs. reales</h3>
+          </div>
+          <span class="data-card__sub">Ejemplo didáctico · Presupuesto 800 HH · Corte fin semana 3</span>
+        </div>
+        <div class="figure-card__canvas">
+          <svg class="figure-card__svg" viewBox="0 0 680 310" role="img" aria-label="Curva S de HH acumuladas planificadas de 80 a 800 HH entre S1 y S6, comparada con HH reales de 70, 180 y 340 HH hasta el corte S3 con diferencia de menos 40 HH">
+            <!-- Rejilla horizontal -->
+            <line x1="68" y1="30" x2="646" y2="30" stroke="#e2dfd6" stroke-width="1"/>
+            <line x1="68" y1="87.5" x2="646" y2="87.5" stroke="#e2dfd6" stroke-width="1"/>
+            <line x1="68" y1="145" x2="646" y2="145" stroke="#e2dfd6" stroke-width="1"/>
+            <line x1="68" y1="202.5" x2="646" y2="202.5" stroke="#e2dfd6" stroke-width="1"/>
+            <line x1="68" y1="260" x2="646" y2="260" stroke="#171813" stroke-width="1.5"/>
+            <line x1="68" y1="24" x2="68" y2="260" stroke="#171813" stroke-width="1.5"/>
+
+            <!-- Etiquetas eje Y -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5954" text-anchor="end">
+              <text x="58" y="34">800</text>
+              <text x="58" y="91.5">600</text>
+              <text x="58" y="149">400</text>
+              <text x="58" y="206.5">200</text>
+              <text x="58" y="264">0</text>
+            </g>
+
+            <!-- Etiquetas eje X -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#171813" text-anchor="middle" font-weight="700">
+              <text x="98" y="282">S1</text>
+              <text x="202" y="282">S2</text>
+              <text x="306" y="282">S3</text>
+              <text x="410" y="282">S4</text>
+              <text x="514" y="282">S5</text>
+              <text x="618" y="282">S6</text>
+            </g>
+
+            <!-- Línea vertical CORTE S3 -->
+            <line x1="306" y1="24" x2="306" y2="260" stroke="#1a5ca8" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="314" y="28" width="84" height="22" fill="#1a5ca8"/>
+            <text x="356" y="43" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">CORTE S3</text>
+
+            <!-- Curva Planificada (80, 200, 380, 600, 760, 800) -->
+            <!-- Y = 260 - (val / 800) * 230 -->
+            <polyline fill="none" stroke="#d4a017" stroke-width="3.5" points="98,237 202,202.5 306,150.75 410,87.5 514,41.5 618,30"/>
+            <g fill="#f6f3ec" stroke="#d4a017" stroke-width="2.5">
+              <circle cx="98" cy="237" r="5"/>
+              <circle cx="202" cy="202.5" r="5"/>
+              <circle cx="306" cy="150.75" r="5"/>
+              <circle cx="410" cy="87.5" r="5"/>
+              <circle cx="514" cy="41.5" r="5"/>
+              <circle cx="618" cy="30" r="5"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#171813" font-weight="700">
+              <text x="98" y="226" text-anchor="middle">80</text>
+              <text x="202" y="191" text-anchor="middle">200</text>
+              <text x="292" y="143" text-anchor="end">380</text>
+              <text x="410" y="76" text-anchor="middle">600</text>
+              <text x="514" y="30" text-anchor="middle">760</text>
+              <text x="618" y="20" text-anchor="middle">800</text>
+            </g>
+
+            <!-- Curva Real (70, 180, 340) -->
+            <polyline fill="none" stroke="#1f2b37" stroke-width="3.5" points="98,239.88 202,208.25 306,162.25"/>
+            <g fill="#1f2b37" stroke="#ffffff" stroke-width="2">
+              <circle cx="98" cy="239.88" r="5"/>
+              <circle cx="202" cy="208.25" r="5"/>
+              <circle cx="306" cy="162.25" r="5.5"/>
+            </g>
+            <text x="306" y="182" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1f2b37" text-anchor="middle">340</text>
+
+            <!-- Etiqueta de brecha -40 HH -->
+            <rect x="322" y="150" width="76" height="24" fill="#cb212c"/>
+            <text x="360" y="166" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">-40 HH</text>
+          </svg>
+        </div>
+        <div class="figure-card__legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#d4a017;"></span>HH planificadas acumuladas</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#1f2b37;"></span>HH reales acumuladas (hasta corte S3)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#1a5ca8;"></span>Fecha de corte (Data Date)</span>
+        </div>
+      </figure>
+
+      <div class="callout callout--alerta">
+        <span class="callout__label">ADVERTENCIA TÉCNICA FUNDAMENTAL</span>
+        <p>Un menor consumo de HH (-40 HH al corte S3) no significa automáticamente atraso del proyecto: puede venir de menor dotación, restricciones operacionales, menor producción, mejoras reales de productividad o diferencias de registro. Tampoco gastar más HH garantiza mayor avance físico. Para diagnosticar bien, cruza siempre HH consumidas con cantidades ejecutadas, productividad y avance físico ganado.</p>
+      </div>
+    </section>
+
+    <section id="errores" class="paper-sheet">
+      <p class="sheet-kicker">CONTROL DE CALIDAD</p>
+      <h2>7. Cinco errores frecuentes al elaborar Curvas S</h2>
+      <div class="error-grid">
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 01</span>
+          <h3>Mezclar diferentes unidades de recursos</h3>
+          <p>Las horas de personal y de equipos deben analizarse por separado cuando el objetivo es controlar HH de mano de obra.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 02</span>
+          <h3>Usar presupuestos modificados como si fueran la línea base original</h3>
+          <p>Si necesitas comparar contra el compromiso aprobado, conserva intacta la información correspondiente a esa línea base contractual.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 03</span>
+          <h3>Confundir HH reales con avance físico</h3>
+          <p>El consumo de recursos no constituye, por sí solo, una medición de producción ejecutada en terreno.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 04</span>
+          <h3>No comprobar la distribución histórica de HH reales</h3>
+          <p>En Primavera P6, la distribución de valores reales entre periodos depende de tu configuración. Revisa registros de consumo, periodos financieros y <em>Store Period Performance</em> cuando aplique.</p>
+        </article>
+        <article class="error-item">
+          <span class="error-item__stamp">ERROR 05</span>
+          <h3>No conciliar el total acumulado</h3>
+          <p>La curva planificada en Excel debe cuadrar exactamente con el presupuesto de HH aprobado en P6 antes de emitir el reporte.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="aplicacion" class="paper-sheet">
+      <p class="sheet-kicker">APLICACIÓN EN TERRENO</p>
+      <h2>8. Aplicación en construcción y minería + Checklist</h2>
+      <p>Una Curva S bien construida respalda comités semanales y reportes ejecutivos: permite vigilar dotación, tendencias de consumo y semanas de alta concentración de carga. Su valor se multiplica al integrarla con programas de tres semanas (3WLA), reportes de productividad y control de restricciones.</p>
+
+      <div class="checklist-wrap" data-checklist-id="guia-01-curva-s">
+        <div class="checklist-head">
+          <strong>Checklist antes de emitir tu Curva S semanal</strong>
+          <span class="checklist-count">0 de 6 verificados</span>
+        </div>
+        <div class="checklist-bar"><div class="checklist-bar__fill"></div></div>
+        <ul class="checklist-items">
+          <li><label><input type="checkbox"><span>Solo incluí recursos tipo Labor (excluí Nonlabor y Material).</span></label></li>
+          <li><label><input type="checkbox"><span>Unidades configuradas en Hours en User Preferences y en el reporte.</span></label></li>
+          <li><label><input type="checkbox"><span>El acumulado final de Excel concilia al 100 % con el presupuesto en P6.</span></label></li>
+          <li><label><input type="checkbox"><span>La línea de HH reales se corta exactamente en la Data Date del periodo.</span></label></li>
+          <li><label><input type="checkbox"><span>La desviación de HH está explicada junto al avance físico real y no como ahorro o atraso automático.</span></label></li>
+          <li><label><input type="checkbox"><span>Línea base contractual preservada sin sobreescribir.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-sheet paper-sheet--noche" aria-label="Siguiente paso">
+      <p class="sheet-kicker">CONTINÚA CON PRIMAVERA P6 EN OBRA</p>
+      <h2>Lleva esta guía a tu programa semanal</h2>
+      <div class="cta-split">
+        <div class="cta-box">
+          <div>
+            <span class="cta-box__tag">100 % GRATIS · PDF 21 PÁGINAS</span>
+            <h3>Ruta Cero en Primavera P6</h3>
+            <p>Si recién comienzas, aprende a crear tu primer cronograma en P6 desde la configuración inicial hasta el primer corte de actualización.</p>
+          </div>
+          <a class="p6-btn p6-btn--amarillo" href="../#ruta-cero">PEDIR RUTA CERO GRATIS ($0)</a>
+        </div>
+        <div class="cta-box cta-box--libro">
+          <div>
+            <span class="cta-box__tag">340 PÁGINAS + KIT EXCEL v5 (13 HOJAS)</span>
+            <h3>Libro Profesional + Kit Excel v5</h3>
+            <p>60 capítulos, casos prácticos de construcción y minería y planillas Excel editables con Curva S, control de HH, 3WLA y forecast EAC.</p>
+            <div class="cta-box__price">
+              <strong data-p6-text="libro-precio-actual">$32 USD</strong>
+              <s data-p6-text="libro-precio-antes">$42 USD</s>
+            </div>
+          </div>
+          <a class="p6-btn p6-btn--blanco" data-p6-link="libro-checkout" href="https://pay.hotmart.com/R108267470I" target="_blank" rel="noopener">COMPRAR EN HOTMART</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-pager" aria-label="Navegación entre guías">
+      <a class="pager-link" href="./">
+        <span class="pager-link__dir">← Índice general</span>
+        <span class="pager-link__title">Ver las 4 Guías Técnicas</span>
+      </a>
+      <a class="pager-link pager-link--next" href="actualizar-cronograma-primavera-p6.html">
+        <span class="pager-link__dir">Siguiente guía →</span>
+        <span class="pager-link__title">Guía 02: Cómo actualizar un cronograma en Primavera P6</span>
+      </a>
+    </nav>
+
+    <section class="paper-sheet">
+      <p class="sheet-kicker">ALCANCE Y REFERENCIAS</p>
+      <h2>Alcance técnico</h2>
+      <p>Rutas de navegación orientadas a Primavera P6 Professional de escritorio (menús en inglés), contrastadas con la ayuda oficial de Oracle. Pueden existir diferencias menores en v22 según versión, idioma, permisos y configuración. El ejercicio numérico (800 HH / 6 semanas) es un ejemplo didáctico y no corresponde a una ejecución real en P6. Material independiente de Neri Peralta, sin afiliación ni patrocinio de Oracle.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span><strong>Primavera P6 en Obra</strong> · Neri Peralta. Material técnico independiente para construcción y minería.</span>
+    <div class="site-footer__links">
+      <a href="../">Inicio</a>
+      <a href="./">Guías Técnicas</a>
+      <a data-p6-link="email" href="mailto:contacto.p6enobra@gmail.com" data-p6-text="contacto-email">contacto.p6enobra@gmail.com</a>
+      <a data-p6-link="instagram" href="https://www.instagram.com/primaverap6enobra/" target="_blank" rel="noopener" data-p6-text="contacto-ig">@primaverap6enobra</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>
