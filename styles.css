@@ -1658,6 +1658,66 @@ summary:focus-visible {
   width: 100%;
 }
 
+.p6-send-done {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  background: var(--papel);
+  border: 2px solid var(--verde);
+  border-left: 6px solid var(--verde);
+}
+
+.p6-send-done[hidden] {
+  display: none;
+}
+
+.p6-send-done__badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  background: var(--verde);
+  color: var(--amarillo);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.p6-send-done__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.p6-send-done__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.p6-send-done__reset {
+  justify-self: start;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.p6-send-done__reset:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
 /* =========================================================================
    ACTO 5: EL LIBRO COMPLETO + KIT EXCEL v5 (Sustancia + Placa Noche)
    ========================================================================= */

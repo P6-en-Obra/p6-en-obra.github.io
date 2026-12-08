@@ -48,15 +48,99 @@
     if (embedSlot && cfg.rutaCero && cfg.rutaCero.hotmartSendEmbedHtml && cfg.rutaCero.hotmartSendEmbedHtml.trim() !== "") {
       embedSlot.innerHTML = cfg.rutaCero.hotmartSendEmbedHtml;
       const sendForm = embedSlot.querySelector("form[klicksend-form-id]");
-      if (sendForm && window.location.search) {
-        try {
-          const pageParams = new URLSearchParams(window.location.search);
-          const formUrl = new URL(sendForm.action);
-          pageParams.forEach(function (val, key) {
-            if (!formUrl.searchParams.has(key)) formUrl.searchParams.set(key, val);
+      if (sendForm) {
+        if (window.location.search) {
+          try {
+            const pageParams = new URLSearchParams(window.location.search);
+            const formUrl = new URL(sendForm.action);
+            pageParams.forEach(function (val, key) {
+              if (!formUrl.searchParams.has(key)) formUrl.searchParams.set(key, val);
+            });
+            sendForm.action = formUrl.toString();
+          } catch (_) {}
+        }
+
+        // Enviar en segundo plano por iframe oculto para evitar la redirección externa de Hotmart
+        const sinkName = "p6-hotmart-send-sink";
+        let sink = document.querySelector('iframe[name="' + sinkName + '"]');
+        if (!sink) {
+          sink = document.createElement("iframe");
+          sink.name = sinkName;
+          sink.title = "Envío de Ruta Cero";
+          sink.setAttribute("aria-hidden", "true");
+          sink.tabIndex = -1;
+          sink.style.cssText = "display:none;width:0;height:0;border:0;position:absolute;left:-9999px;";
+          embedSlot.appendChild(sink);
+        }
+        sendForm.setAttribute("target", sinkName);
+
+        const doneBox = document.createElement("div");
+        doneBox.className = "p6-send-done";
+        doneBox.setAttribute("role", "status");
+        doneBox.setAttribute("aria-live", "polite");
+        doneBox.hidden = true;
+        doneBox.innerHTML =
+          '<span class="p6-send-done__badge">ENVIADO · REVISA TU CORREO</span>' +
+          '<h4 class="p6-send-done__title">¡Enviado! Revisa tu bandeja de entrada.</h4>' +
+          '<p class="p6-send-done__text">Acabamos de enviar el enlace de descarga de <strong>Ruta Cero (PDF gratis, 21 páginas)</strong> a <strong class="p6-send-done__email"></strong>. Si no aparece en 2 minutos, revisa Promociones o Spam.</p>' +
+          '<button type="button" class="p6-send-done__reset">Enviar a otro correo</button>';
+        embedSlot.appendChild(doneBox);
+
+        const emailSpan = doneBox.querySelector(".p6-send-done__email");
+        const resetBtn = doneBox.querySelector(".p6-send-done__reset");
+        const submitBtn = sendForm.querySelector('button[type="submit"]');
+        const defaultSubmitText = submitBtn ? submitBtn.textContent : "ENVIAR RUTA CERO GRATIS ($0)";
+        let pendingTimer = null;
+        let waitingLoad = false;
+
+        function finishSubmission(sentEmail) {
+          if (!waitingLoad) return;
+          waitingLoad = false;
+          if (pendingTimer) {
+            clearTimeout(pendingTimer);
+            pendingTimer = null;
+          }
+          if (emailSpan) emailSpan.textContent = sentEmail;
+          sendForm.hidden = true;
+          doneBox.hidden = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultSubmitText;
+          }
+        }
+
+        sink.addEventListener("load", function () {
+          if (!waitingLoad) return;
+          const emailInput = sendForm.querySelector('input[type="email"]');
+          finishSubmission(emailInput ? emailInput.value.trim() : "tu correo");
+        });
+
+        sendForm.addEventListener("submit", function () {
+          if (!sendForm.checkValidity()) return;
+          const emailInput = sendForm.querySelector('input[type="email"]');
+          const sentEmail = emailInput ? emailInput.value.trim() : "tu correo";
+          waitingLoad = true;
+          // Deshabilitar después del dispatch nativo para que el navegador incluya todos los campos en el POST
+          setTimeout(function () {
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "ENVIANDO...";
+            }
+          }, 0);
+          pendingTimer = setTimeout(function () {
+            finishSubmission(sentEmail);
+          }, 1400);
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            doneBox.hidden = true;
+            sendForm.hidden = false;
+            sendForm.reset();
+            const emailInput = sendForm.querySelector('input[type="email"]');
+            if (emailInput) emailInput.focus();
           });
-          sendForm.action = formUrl.toString();
-        } catch (_) {}
+        }
       }
     }
   }
