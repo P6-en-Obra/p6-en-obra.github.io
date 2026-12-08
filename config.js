@@ -21,7 +21,7 @@ window.P6_HOTMART_CONFIG = {
   rutaCero: {
     // Opción A: URL directa a tu página/checkout gratis de Ruta Cero en Hotmart
     urlDescarga: "https://payhip.com/b/OI2bp",
-    textoBoton: "DESCARGAR RUTA CERO GRATIS",
+    textoBoton: "DESCARGAR RUTA CERO GRATIS ($0)",
     // Opción B: Formulario oficial de Hotmart Send (ID 4pukwOv, etiqueta ruta-cero-es,
     // confirmación simple con redirección a https://payhip.com/b/OI2bp).
     hotmartSendEmbedHtml: `
@@ -42,8 +42,8 @@ window.P6_HOTMART_CONFIG = {
   <div style="position:absolute;left:-5000px;" aria-hidden="true">
     <input type="text" autocomplete="new-password" name="b_4pukwOv" tabindex="-1" value="">
   </div>
-  <button class="p6-btn p6-btn--amarillo p6-send-form__submit" type="submit" klicksend-form-submit-id="4pukwOv">DESCARGAR RUTA CERO GRATIS</button>
-  <p class="hotmart-send-box__note">PDF digital gratuito de 21 páginas. Al enviar pasarás directo a la descarga de Ruta Cero. Basado en Primavera P6 Professional v22. No incluye licencia de P6 ni clases en vivo. Material independiente sin afiliación con Oracle.</p>
+  <button class="p6-btn p6-btn--amarillo p6-send-form__submit" type="submit" klicksend-form-submit-id="4pukwOv" data-sc-magnet="0.14">DESCARGAR RUTA CERO GRATIS ($0)</button>
+  <p class="hotmart-send-box__note">100 % gratis ($0 USD, sin tarjeta). PDF digital de 21 páginas; al enviar pasarás directo a la descarga de Ruta Cero. Basado en Primavera P6 Professional v22. No incluye licencia de P6 ni clases en vivo. Material independiente sin afiliación con Oracle.</p>
 </form>
 `
   },

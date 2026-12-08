@@ -311,9 +311,98 @@ summary:focus-visible {
   background: var(--amarillo);
   color: var(--tinta);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: 0;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* Destacador amarillo animado con ScrollCraft al entrar la hoja */
+.sc-ready .sc-highlighter {
+  background-color: transparent;
+  background-image: linear-gradient(var(--amarillo), var(--amarillo));
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 0% 100%;
+  transition: background-size 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.sc-ready .sc-in .sc-highlighter,
+.sc-ready .sc-highlighter.sc-in {
+  background-size: 100% 100%;
+}
+
+/* Entradas fluidas ScrollCraft (una sola vez, nunca vuelven a ocultar contenido) */
+.sc-ready [data-sc-in]:not([data-sc-stagger]) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-ready [data-sc-in]:not([data-sc-stagger]).sc-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sc-ready .hoja--giro-izq[data-sc-in] {
+  transform: translate3d(0, 22px, 0) rotate(-1.1deg);
+}
+
+.sc-ready .hoja--giro-izq[data-sc-in].sc-in {
+  transform: translate3d(0, 0, 0) rotate(-1.1deg);
+}
+
+.sc-ready .hoja--giro-der[data-sc-in] {
+  transform: translate3d(0, 22px, 0) rotate(1.1deg);
+}
+
+.sc-ready .hoja--giro-der[data-sc-in].sc-in {
+  transform: translate3d(0, 0, 0) rotate(1.1deg);
+}
+
+.sc-ready .audit-sheet[data-sc-in] {
+  transform: translate3d(0, 22px, 0) rotate(-0.8deg);
+}
+
+.sc-ready .audit-sheet[data-sc-in].sc-in {
+  transform: translate3d(0, 0, 0) rotate(-0.8deg);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > * {
+  opacity: 0;
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > *:not(.guide-card) {
+  transform: translate3d(0, 18px, 0);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(even) {
+  transform: translate3d(0, 22px, 0) rotate(-0.6deg);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(odd) {
+  transform: translate3d(0, 22px, 0) rotate(0.6deg);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > *.sc-in {
+  opacity: 1;
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > *:not(.guide-card).sc-in {
+  transform: translate3d(0, 0, 0);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(even).sc-in {
+  transform: translate3d(0, 0, 0) rotate(-0.6deg);
+}
+
+.sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(odd).sc-in {
+  transform: translate3d(0, 0, 0) rotate(0.6deg);
+}
+
+.sc-tilt-wrap {
+  will-change: transform;
+  transform-style: preserve-3d;
 }
 
 /* =========================================================================
@@ -444,10 +533,15 @@ summary:focus-visible {
   will-change: transform;
 }
 
-.hero-book-card {
+.hero-book-wrap {
   position: relative;
   z-index: 2;
   width: min(295px, 68%);
+}
+
+.hero-book-card {
+  position: relative;
+  width: 100%;
   background: var(--papel);
   padding: 10px;
   box-shadow: 0 26px 52px rgba(0, 0, 0, 0.56);
@@ -459,25 +553,17 @@ summary:focus-visible {
   display: block;
 }
 
-.hero-book-tag {
-  position: absolute;
-  top: -14px;
-  right: -14px;
-  background: var(--amarillo);
-  color: var(--tinta);
-  font-family: var(--font-rotulo);
-  font-size: 12px;
-  padding: 6px 10px;
-  border: 2px solid var(--tinta);
-  transform: rotate(3deg);
-}
-
-.hero-guide-card {
+.hero-guide-wrap {
   position: relative;
   z-index: 3;
   width: min(190px, 44%);
   margin-left: -58px;
   margin-bottom: -18px;
+}
+
+.hero-guide-card {
+  position: relative;
+  width: 100%;
   background: var(--papel);
   padding: 8px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.52);
@@ -487,16 +573,18 @@ summary:focus-visible {
 .hero-guide-card span {
   display: block;
   margin-top: 6px;
+  padding: 4px 6px;
+  background: var(--verde-fondo);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--verde-fondo);
+  color: var(--papel);
   text-align: center;
 }
 
-/* Franja de respiración: transición física hacia el tapete verde */
+/* Franja de respiración: transición física hacia el tapete verde (escalímetro vivo) */
 .desk-bridge {
   position: relative;
   height: 76px;
@@ -520,8 +608,9 @@ summary:focus-visible {
     transparent 1.5px,
     transparent 24px
   );
+  background-position-x: var(--ruler-shift, 0px);
   height: 12px;
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
 .desk-bridge__label {
@@ -599,6 +688,14 @@ summary:focus-visible {
 .audit-toggle[aria-pressed="true"] {
   background: var(--amarillo);
   color: var(--tinta);
+}
+
+.audit-scroll-hint {
+  margin: 12px 0 0 !important;
+  font-family: var(--font-mono);
+  font-size: 11px !important;
+  color: rgba(246, 243, 236, 0.74) !important;
+  letter-spacing: 0.02em;
 }
 
 /* Hoja de auditoría Gantt interactiva */
@@ -962,10 +1059,28 @@ summary:focus-visible {
 }
 
 .rutacero-cover-frame {
+  position: relative;
   background: var(--papel);
   padding: 14px;
   box-shadow: var(--sombra-web);
   transform: rotate(-1.6deg);
+}
+
+.rutacero-free-tag {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  z-index: 3;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-family: var(--font-rotulo);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 2px solid var(--tinta);
+  box-shadow: 0 6px 0 rgba(23, 24, 19, 0.32);
+  transform: rotate(2.5deg);
 }
 
 .rutacero-cover-frame img {
@@ -976,9 +1091,59 @@ summary:focus-visible {
   margin-top: 10px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--gris);
+  font-weight: 700;
+  color: var(--verde-fondo);
   display: flex;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.rutacero-free-ribbon {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  border: 2px solid var(--tinta);
+  background: var(--verde-fondo);
+  color: var(--papel);
+  margin: 0 0 18px;
+}
+
+.rutacero-free-ribbon__badge {
+  background: var(--tinta);
+  color: var(--blanco);
+  font-family: var(--font-rotulo);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+
+.rutacero-free-ribbon__detail {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+}
+
+.rutacero-form-kicker {
+  margin-top: 20px;
+  padding: 10px 14px;
+  background: var(--verde-fondo);
+  color: var(--papel);
+  border: 2px solid var(--tinta);
+  border-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.rutacero-form-kicker strong {
+  font-family: var(--font-rotulo);
+  color: var(--blanco);
+  letter-spacing: 0.03em;
 }
 
 .rutacero-list {
@@ -1008,7 +1173,7 @@ summary:focus-visible {
   background: var(--blanco);
   border: 2px solid var(--tinta);
   padding: 20px;
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .hotmart-send-box__note {
@@ -1382,14 +1547,29 @@ summary:focus-visible {
     padding-left: 8px;
   }
 
-  .hero-book-card {
+  .hero-book-wrap {
     width: 185px;
   }
 
-  .hero-guide-card {
+  .hero-guide-wrap {
     width: 132px;
     margin-left: -34px;
     margin-bottom: -10px;
+  }
+
+  [data-sc-parallax] {
+    transform: none !important;
+  }
+
+  .rutacero-free-tag {
+    top: -12px;
+    right: 8px;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .rutacero-free-ribbon {
+    grid-template-columns: 1fr;
   }
 
   .audit-stage {
@@ -1477,7 +1657,12 @@ summary:focus-visible {
   .guide-card:nth-child(odd),
   .rutacero-cover-frame,
   .excel-frame,
-  .placa-noche__cover {
+  .placa-noche__cover,
+  .sc-ready .hoja--giro-izq[data-sc-in].sc-in,
+  .sc-ready .hoja--giro-der[data-sc-in].sc-in,
+  .sc-ready .audit-sheet[data-sc-in].sc-in,
+  .sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(even).sc-in,
+  .sc-ready [data-sc-in][data-sc-stagger] > .guide-card:nth-child(odd).sc-in {
     transform: rotate(0deg);
   }
 
@@ -1508,7 +1693,17 @@ summary:focus-visible {
 
   .hero-plane-bg,
   .hero-plane-grid,
-  .hero-objects {
+  .hero-objects,
+  [data-sc-parallax],
+  [data-sc-in],
+  [data-sc-in] > * {
     transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .sc-ready .sc-highlighter {
+    background-size: 100% 100% !important;
+    transition: none !important;
   }
 }

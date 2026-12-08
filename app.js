@@ -1,6 +1,6 @@
 /* =========================================================================
-   P6 en Obra — Lógica de página (config Hotmart + Auditoría F9 + Progreso)
-   Scroll 100 % nativo sin secuestro de desplazamiento.
+   P6 en Obra — Lógica de página (ScrollCraft fluido + Hotmart + Auditoría F9)
+   Scroll 100 % nativo sin pinning ni secuestro de desplazamiento.
    ========================================================================= */
 (function () {
   "use strict";
@@ -64,8 +64,17 @@
     }
   }
 
-  /* 2. Barra superior de progreso de lectura (scroll pasivo) */
-  function initReadProgress() {
+  /* 2. Montar ScrollCraft (primitivas fluidas: flow, data-sc-in, count, tilt, magnet, progress) */
+  function initScrollCraft() {
+    if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
+      window.ScrollCraft.mount(document);
+      return true;
+    }
+    return false;
+  }
+
+  /* Fallback de barra superior si ScrollCraft no está disponible */
+  function initReadProgressFallback() {
     const bar = document.querySelector("[data-sc-progress]");
     if (!bar) return;
 
@@ -89,19 +98,20 @@
     update();
   }
 
-  /* 3. Auditoría de Corte en Vivo (Retained Logic vs Progress Override) */
+  /* 3. Auditoría de Corte en Vivo (scroll-driven con --sc-p + control manual) */
   function initAuditSignatureMove() {
+    const section = document.getElementById("metodo");
     const sheet = document.getElementById("audit-sheet");
     const btnOverride = document.getElementById("btn-override");
     const btnRetained = document.getElementById("btn-retained");
     const metricVal = document.getElementById("audit-finish-day");
     const metricSub = document.getElementById("audit-finish-note");
     const barLabel = document.getElementById("bar-pruebas-label");
+    const hint = document.getElementById("audit-scroll-hint");
 
-    if (!sheet || !btnOverride || !btnRetained) return;
+    if (!section || !sheet || !btnOverride || !btnRetained) return;
 
     let manualLock = false;
-    let autoTimer = null;
     let currentMode = "override";
 
     function setMode(mode) {
@@ -125,13 +135,13 @@
 
     btnOverride.addEventListener("click", function () {
       manualLock = true;
-      if (autoTimer) clearTimeout(autoTimer);
+      if (hint) hint.textContent = "Modo manual activo: compara ambos criterios cuando quieras.";
       setMode("override");
     });
 
     btnRetained.addEventListener("click", function () {
       manualLock = true;
-      if (autoTimer) clearTimeout(autoTimer);
+      if (hint) hint.textContent = "Modo manual activo: compara ambos criterios cuando quieras.";
       setMode("retained");
     });
 
@@ -140,32 +150,51 @@
       return;
     }
 
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting || manualLock) return;
-          autoTimer = setTimeout(function () {
-            if (!manualLock) setMode("retained");
-          }, 900);
-          obs.disconnect();
-        });
-      }, { threshold: 0.55 });
-      obs.observe(sheet);
+    let ticking = false;
+    function syncFromScroll() {
+      ticking = false;
+      if (manualLock) return;
+      const rawP = parseFloat(section.style.getPropertyValue("--sc-p"));
+      let p = rawP;
+      if (isNaN(p)) {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        p = Math.min(Math.max((vh - rect.top) / (rect.height + vh), 0), 1);
+      }
+      if (p >= 0.42) {
+        setMode("retained");
+      } else if (p <= 0.28) {
+        setMode("override");
+      }
     }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(syncFromScroll);
+      }
+    }, { passive: true });
+    syncFromScroll();
   }
 
-  /* 4. Profundidad sutil en el Hero (solo desktop y solo mientras el hero es visible) */
-  function initHeroDepth() {
+  /* 4. Profundidad sutil en el Hero + escalímetro móvil en puente de mesa */
+  function initHeroAndRulerDepth() {
     if (reducedMotion) return;
     const hero = document.querySelector(".hero-act");
     const bgPlane = hero && hero.querySelector(".hero-plane-bg");
     const gridPlane = hero && hero.querySelector(".hero-plane-grid");
     const objPlane = hero && hero.querySelector(".hero-objects");
-    if (!hero || !bgPlane || !gridPlane || !objPlane) return;
+    const bridge = document.querySelector(".desk-bridge");
 
     let ticking = false;
-    function updateHero() {
+    function update() {
       ticking = false;
+
+      if (bridge) {
+        bridge.style.setProperty("--ruler-shift", (-(window.scrollY * 0.25) % 96).toFixed(1) + "px");
+      }
+
+      if (!hero || !bgPlane || !gridPlane || !objPlane) return;
       if (window.innerWidth <= 860) {
         bgPlane.style.transform = "";
         gridPlane.style.transform = "";
@@ -184,10 +213,11 @@
     window.addEventListener("scroll", function () {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(updateHero);
+        requestAnimationFrame(update);
       }
     }, { passive: true });
-    window.addEventListener("resize", updateHero, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
   }
 
   /* 5. Pestaña activa en barra de expediente */
@@ -212,11 +242,95 @@
     targets.forEach(function (t) { obs.observe(t); });
   }
 
+  /* 6. Red de seguridad para entradas y contadores ScrollCraft (jamás dejar 0 o invisible) */
+  function initRevealSafetyNet() {
+    const nodes = Array.from(document.querySelectorAll("[data-sc-in]"));
+    const counters = Array.from(document.querySelectorAll("[data-sc-count]"));
+
+    function revealNode(el, instant) {
+      if (el.dataset.scRevealed === "1") return;
+      el.dataset.scRevealed = "1";
+      el.classList.add("sc-in");
+      const stagger = parseFloat(el.getAttribute("data-sc-stagger"));
+      if (!isNaN(stagger)) {
+        Array.prototype.forEach.call(el.children, function (kid, idx) {
+          kid.style.transitionDelay = instant ? "0ms" : (idx * stagger) + "ms";
+          kid.classList.add("sc-in");
+        });
+      }
+    }
+
+    function ensureCounter(el, instant) {
+      if (el.dataset.scCountSafe === "1") return;
+      const spec = (el.getAttribute("data-sc-count") || "").trim().split(/\s+/);
+      const target = parseFloat(String(spec[1] || "0").replace(/,/g, "")) || 0;
+      const current = parseFloat(String(el.textContent || "0").replace(/,/g, "")) || 0;
+      if (current >= target) {
+        el.dataset.scCountSafe = "1";
+        return;
+      }
+      el.dataset.scCountSafe = "1";
+      if (reducedMotion || instant) {
+        el.textContent = String(spec[1] || target);
+        return;
+      }
+      const ms = parseFloat(el.getAttribute("data-sc-count-ms")) || 1000;
+      const startVal = current;
+      let t0 = null;
+      function step(now) {
+        if (t0 === null) t0 = now;
+        const t = Math.min((now - t0) / ms, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(startVal + (target - startVal) * eased));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    let ticking = false;
+    function scan() {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      const thresholdY = vh * 0.96;
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (el.dataset.scRevealed === "1") continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= thresholdY) {
+          revealNode(el, r.bottom < 0);
+        }
+      }
+      for (let j = 0; j < counters.length; j++) {
+        const c = counters[j];
+        if (c.dataset.scCountSafe === "1") continue;
+        const rc = c.getBoundingClientRect();
+        if (rc.top <= thresholdY) {
+          ensureCounter(c, rc.bottom < 0);
+        }
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(scan);
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(scan, 60); });
+    scan();
+    setTimeout(scan, 150);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyHotmartConfig();
-    initReadProgress();
+    const scReady = initScrollCraft();
+    if (!scReady) initReadProgressFallback();
+    initRevealSafetyNet();
     initAuditSignatureMove();
-    initHeroDepth();
+    initHeroAndRulerDepth();
     initNavHighlight();
   });
 })();
