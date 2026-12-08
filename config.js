@@ -48,12 +48,12 @@ window.P6_HOTMART_CONFIG = {
 `
   },
 
-  // 3. GUÍAS TÉCNICAS (enlaces a tus artículos, PDFs o productos Hotmart)
+  // 3. GUÍAS TÉCNICAS (páginas editoriales propias en /guias/)
   guias: {
-    guia01Url: "https://payhip.com/P6enObra/blog/news/como-crear-una-curva-s-de-horas-hombre-en-primavera-p6-y-excel-guia-paso-a-paso",
-    guia02Url: "https://payhip.com/P6enObra/blog/news/como-actualizar-un-cronograma-en-primavera-p6-guia-paso-a-paso",
-    guia03Url: "https://payhip.com/P6enObra/blog/news/como-controlar-las-horas-hombre-con-primavera-p6-y-excel",
-    guia04Url: "https://payhip.com/P6enObra/blog/news/como-reprogramar-un-cronograma-atrasado-en-primavera-p6"
+    guia01Url: "guias/curva-s-primavera-p6-excel.html",
+    guia02Url: "guias/actualizar-cronograma-primavera-p6.html",
+    guia03Url: "guias/control-horas-hombre-primavera-p6-excel.html",
+    guia04Url: "guias/reprogramar-cronograma-atrasado-primavera-p6.html"
   },
 
   // 4. CONTACTO Y PIE DE PÁGINA
