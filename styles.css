@@ -44,6 +44,29 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--noche);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+
+[data-sc-progress] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  background: var(--amarillo);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
 }
 
 body {
@@ -55,6 +78,10 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+figure {
+  margin: 0;
 }
 
 img {
@@ -515,7 +542,7 @@ summary:focus-visible {
 .audit-stage {
   display: grid;
   align-items: center;
-  padding: 84px clamp(16px, 4vw, 56px) 48px;
+  padding: clamp(64px, 8vw, 104px) clamp(16px, 4vw, 56px);
 }
 
 .audit-grid {
@@ -605,7 +632,7 @@ summary:focus-visible {
 
 .gantt-box {
   position: relative;
-  padding: 14px 0 8px;
+  padding: 14px 0 24px;
 }
 
 .gantt-scale {
@@ -686,8 +713,8 @@ summary:focus-visible {
 
 .gantt-datadate {
   position: absolute;
-  top: 34px;
-  bottom: 0;
+  top: 38px;
+  bottom: 18px;
   left: 22%;
   width: 2px;
   background: #1a5ca8;
@@ -697,8 +724,8 @@ summary:focus-visible {
 .gantt-datadate::after {
   content: "DATA DATE";
   position: absolute;
-  top: -15px;
-  left: 5px;
+  bottom: -16px;
+  left: 4px;
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 9px;
@@ -760,7 +787,7 @@ summary:focus-visible {
 }
 
 /* =========================================================================
-   ACTO 3: GUÍAS TÉCNICAS (Bandeja lateral PAN)
+   ACTO 3: GUÍAS TÉCNICAS (Cuadrícula editorial 2x2, scroll nativo)
    ========================================================================= */
 .guides-act {
   background: var(--verde-fondo);
@@ -768,29 +795,19 @@ summary:focus-visible {
   border-bottom: 1.5px solid var(--linea-gruesa);
 }
 
-.guides-stage {
-  display: flex;
+.guides-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  overflow: hidden;
-  padding-top: 56px;
-}
-
-.guides-rail {
-  display: flex;
-  align-items: stretch;
-  gap: 28px;
-  padding: 24px clamp(24px, 5vw, 72px);
-  width: max-content;
+  margin-bottom: 36px;
 }
 
 .guides-lead {
-  width: 360px;
-  flex-shrink: 0;
   color: var(--papel);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-right: 12px;
 }
 
 .guides-lead h2 {
@@ -802,25 +819,31 @@ summary:focus-visible {
 
 .guides-lead p {
   color: rgba(246, 243, 236, 0.85);
-  margin: 0 0 16px;
+  margin: 0;
+  max-width: 52ch;
 }
 
 .guides-lead__photo {
-  margin-top: 8px;
   border: 2px solid rgba(246, 243, 236, 0.22);
   overflow: hidden;
-  max-height: 150px;
+  max-height: 220px;
+  box-shadow: var(--sombra-web);
 }
 
 .guides-lead__photo img {
   width: 100%;
-  height: 150px;
+  height: 220px;
   object-fit: cover;
 }
 
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
 .guide-card {
-  width: 340px;
-  flex-shrink: 0;
+  width: 100%;
   background: var(--papel);
   color: var(--tinta);
   padding: 28px 26px;
@@ -832,11 +855,11 @@ summary:focus-visible {
 }
 
 .guide-card:nth-child(even) {
-  transform: rotate(-0.9deg);
+  transform: rotate(-0.6deg);
 }
 
 .guide-card:nth-child(odd) {
-  transform: rotate(0.9deg);
+  transform: rotate(0.6deg);
 }
 
 .guide-card__num {
@@ -889,23 +912,29 @@ summary:focus-visible {
 }
 
 .guides-end-note {
-  width: 300px;
-  flex-shrink: 0;
+  margin-top: 32px;
   background: var(--noche);
   color: var(--papel);
-  padding: 32px 26px;
+  padding: 28px clamp(22px, 4vw, 36px);
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   border: 1px solid rgba(246, 243, 236, 0.2);
 }
 
 .guides-end-note h3 {
   font-family: var(--font-serif);
   font-size: 1.55rem;
-  margin: 0;
+  margin: 0 0 6px;
   line-height: 1.15;
+}
+
+.guides-end-note p {
+  margin: 0;
+  color: rgba(246, 243, 236, 0.84);
+  max-width: 54ch;
 }
 
 /* =========================================================================
@@ -1364,40 +1393,40 @@ summary:focus-visible {
   }
 
   .audit-stage {
-    padding: 64px 14px 20px;
+    padding: 52px 16px;
   }
 
   .audit-grid {
-    gap: 14px;
+    gap: 24px;
   }
 
   .audit-copy h2 {
-    font-size: 1.48rem;
-    margin-bottom: 8px;
-  }
-
-  .audit-copy p {
-    font-size: 0.86rem;
-    line-height: 1.42;
+    font-size: 1.7rem;
     margin-bottom: 12px;
   }
 
+  .audit-copy p {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
   .audit-toggle {
-    padding: 8px 12px;
+    padding: 10px 12px;
     font-size: 11px;
   }
 
   .audit-sheet {
-    padding: 18px 16px;
+    padding: 22px 16px;
   }
 
   .audit-sheet__head {
-    padding-bottom: 8px;
-    margin-bottom: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
   }
 
   .gantt-row {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .gantt-row__label {
@@ -1406,24 +1435,26 @@ summary:focus-visible {
   }
 
   .gantt-track {
-    height: 24px;
+    height: 26px;
   }
 
   .audit-verdict {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
   }
 
   .audit-metric strong {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .audit-metric {
-    font-size: 11px;
-    line-height: 1.35;
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .audit-grid,
+  .guides-head,
+  .guides-grid,
   .rutacero-grid,
   .book-preview-grid,
   .placa-noche,
@@ -1442,18 +1473,22 @@ summary:focus-visible {
   .hoja--giro-izq,
   .hoja--giro-der,
   .audit-sheet,
+  .guide-card:nth-child(even),
+  .guide-card:nth-child(odd),
   .rutacero-cover-frame,
   .excel-frame,
   .placa-noche__cover {
     transform: rotate(0deg);
   }
 
-  .guides-lead {
-    width: 280px;
+  .guides-lead__photo,
+  .guides-lead__photo img {
+    max-height: 190px;
+    height: 190px;
   }
 
-  .guide-card {
-    width: 290px;
+  .guides-end-note .p6-btn {
+    width: 100%;
   }
 
   .p6-timbre {
@@ -1474,15 +1509,6 @@ summary:focus-visible {
   .hero-plane-bg,
   .hero-plane-grid,
   .hero-objects {
-    transform: none !important;
-  }
-
-  .guides-stage {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-
-  .guides-rail {
     transform: none !important;
   }
 }

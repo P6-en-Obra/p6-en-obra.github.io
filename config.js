@@ -11,8 +11,8 @@ window.P6_HOTMART_CONFIG = {
   // 1. LIBRO COMPLETO + KIT EXCEL v5 (Checkout Hotmart)
   libro: {
     urlCheckout: "https://pay.hotmart.com/R108267470I",
-    precioActual: "$29.900 CLP",
-    precioAntes: "$39.900 CLP",
+    precioActual: "$32 USD",
+    precioAntes: "$42 USD",
     cuposTexto: "Primeras 20 compras · Quedan 19 de 20 cupos",
     textoBoton: "COMPRAR LIBRO + KIT EN HOTMART"
   },

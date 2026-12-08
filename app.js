@@ -1,6 +1,6 @@
 /* =========================================================================
-   P6 en Obra — Lógica de página (config Hotmart + Signature Move + Hero Depth)
-   El motor ScrollCraft (engine/scrollcraft.js) permanece intacto.
+   P6 en Obra — Lógica de página (config Hotmart + Auditoría F9 + Progreso)
+   Scroll 100 % nativo sin secuestro de desplazamiento.
    ========================================================================= */
 (function () {
   "use strict";
@@ -42,7 +42,7 @@
 
     document.querySelectorAll("[data-p6-text]").forEach(function (el) {
       const key = el.getAttribute("data-p6-text");
-      if (texts[key]) {
+      if (texts[key] !== undefined && texts[key] !== null) {
         el.textContent = texts[key];
       }
     });
@@ -64,9 +64,33 @@
     }
   }
 
-  /* 2. Signature Move: Auditoría de Corte en Vivo (Retained Logic vs Progress Override) */
+  /* 2. Barra superior de progreso de lectura (scroll pasivo) */
+  function initReadProgress() {
+    const bar = document.querySelector("[data-sc-progress]");
+    if (!bar) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const ratio = Math.min(Math.max(window.scrollY / max, 0), 1);
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+
+  /* 3. Auditoría de Corte en Vivo (Retained Logic vs Progress Override) */
   function initAuditSignatureMove() {
-    const act = document.getElementById("metodo");
     const sheet = document.getElementById("audit-sheet");
     const btnOverride = document.getElementById("btn-override");
     const btnRetained = document.getElementById("btn-retained");
@@ -74,9 +98,10 @@
     const metricSub = document.getElementById("audit-finish-note");
     const barLabel = document.getElementById("bar-pruebas-label");
 
-    if (!act || !sheet || !btnOverride || !btnRetained) return;
+    if (!sheet || !btnOverride || !btnRetained) return;
 
     let manualLock = false;
+    let autoTimer = null;
     let currentMode = "override";
 
     function setMode(mode) {
@@ -100,11 +125,13 @@
 
     btnOverride.addEventListener("click", function () {
       manualLock = true;
+      if (autoTimer) clearTimeout(autoTimer);
       setMode("override");
     });
 
     btnRetained.addEventListener("click", function () {
       manualLock = true;
+      if (autoTimer) clearTimeout(autoTimer);
       setMode("retained");
     });
 
@@ -113,24 +140,24 @@
       return;
     }
 
-    let lastP = -1;
-    function syncFromScroll() {
-      if (!manualLock) {
-        const raw = parseFloat(getComputedStyle(act).getPropertyValue("--sc-p")) || 0;
-        if (Math.abs(raw - lastP) > 0.01) {
-          lastP = raw;
-          setMode(raw >= 0.42 ? "retained" : "override");
-        }
-      }
-      requestAnimationFrame(syncFromScroll);
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || manualLock) return;
+          autoTimer = setTimeout(function () {
+            if (!manualLock) setMode("retained");
+          }, 900);
+          obs.disconnect();
+        });
+      }, { threshold: 0.55 });
+      obs.observe(sheet);
     }
-    requestAnimationFrame(syncFromScroll);
   }
 
-  /* 3. Profundidad dimensional por planos en el Hero (desktop) */
+  /* 4. Profundidad sutil en el Hero (solo desktop y solo mientras el hero es visible) */
   function initHeroDepth() {
     if (reducedMotion) return;
-    const hero = document.getElementById("inicio");
+    const hero = document.querySelector(".hero-act");
     const bgPlane = hero && hero.querySelector(".hero-plane-bg");
     const gridPlane = hero && hero.querySelector(".hero-plane-grid");
     const objPlane = hero && hero.querySelector(".hero-objects");
@@ -146,12 +173,12 @@
         return;
       }
       const rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0) return;
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       const scrolled = Math.max(0, -rect.top);
       const clamped = Math.min(scrolled, rect.height);
-      bgPlane.style.transform = "translate3d(0," + (clamped * 0.26).toFixed(1) + "px,0) scale(" + (1 + clamped * 0.00012).toFixed(4) + ")";
-      gridPlane.style.transform = "translate3d(0," + (clamped * 0.14).toFixed(1) + "px,0)";
-      objPlane.style.transform = "translate3d(0," + (-clamped * 0.11).toFixed(1) + "px,0)";
+      bgPlane.style.transform = "translate3d(0," + (clamped * 0.22).toFixed(1) + "px,0) scale(" + (1 + clamped * 0.0001).toFixed(4) + ")";
+      gridPlane.style.transform = "translate3d(0," + (clamped * 0.12).toFixed(1) + "px,0)";
+      objPlane.style.transform = "translate3d(0," + (-clamped * 0.09).toFixed(1) + "px,0)";
     }
 
     window.addEventListener("scroll", function () {
@@ -163,7 +190,7 @@
     window.addEventListener("resize", updateHero, { passive: true });
   }
 
-  /* 4. Pestaña activa en barra de expediente */
+  /* 5. Pestaña activa en barra de expediente */
   function initNavHighlight() {
     const links = Array.from(document.querySelectorAll(".dossier-tabs a"));
     const targets = links
@@ -180,16 +207,14 @@
           a.classList.toggle("is-active", a.getAttribute("href") === id);
         });
       });
-    }, { rootMargin: "-35% 0px -50% 0px" });
+    }, { rootMargin: "-30% 0px -55% 0px" });
 
     targets.forEach(function (t) { obs.observe(t); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     applyHotmartConfig();
-    if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
-      window.ScrollCraft.mount(document.body);
-    }
+    initReadProgress();
     initAuditSignatureMove();
     initHeroDepth();
     initNavHighlight();
