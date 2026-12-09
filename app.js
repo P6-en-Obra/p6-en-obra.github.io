@@ -11,8 +11,10 @@
     const cfg = window.P6_HOTMART_CONFIG;
     if (!cfg) return;
 
+    const regionControlled = Boolean(window.__p6CheckoutRegionControlled);
+
     const links = {
-      "libro-checkout": cfg.libro && cfg.libro.urlCheckout,
+      "libro-checkout": regionControlled ? "" : (cfg.libro && cfg.libro.urlCheckout),
       "ruta-cero-descarga": cfg.rutaCero && cfg.rutaCero.urlDescarga,
       "guia-01": cfg.guias && cfg.guias.guia01Url,
       "guia-02": cfg.guias && cfg.guias.guia02Url,
@@ -28,10 +30,10 @@
     });
 
     const texts = {
-      "libro-precio-actual": cfg.libro && cfg.libro.precioActual,
-      "libro-precio-antes": cfg.libro && cfg.libro.precioAntes,
+      "libro-precio-actual": regionControlled ? null : (cfg.libro && cfg.libro.precioActual),
+      "libro-precio-antes": regionControlled ? null : (cfg.libro && cfg.libro.precioAntes),
       "libro-cupos": cfg.libro && cfg.libro.cuposTexto,
-      "libro-cta": cfg.libro && cfg.libro.textoBoton,
+      "libro-cta": regionControlled ? null : (cfg.libro && cfg.libro.textoBoton),
       "ruta-cero-cta": cfg.rutaCero && cfg.rutaCero.textoBoton,
       "contacto-email": cfg.contacto && cfg.contacto.email,
       "contacto-ig": cfg.contacto && cfg.contacto.instagramHandle

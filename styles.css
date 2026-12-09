@@ -1865,6 +1865,25 @@ summary:focus-visible {
   margin: 0 0 24px;
 }
 
+.placa-noche .price-switch {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.price-switch__link {
+  color: rgba(246, 243, 236, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.price-switch__link:hover,
+.price-switch__link:focus-visible {
+  color: var(--amarillo);
+}
+
 /* Autor + FAQ */
 .author-faq-grid {
   margin-top: 64px;

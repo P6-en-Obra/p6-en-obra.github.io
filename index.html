@@ -416,8 +416,76 @@
           <p class="price-meta" data-p6-text="libro-cupos">Primeras 20 compras · Quedan 19 de 20 cupos</p>
 
           <a class="p6-btn p6-btn--amarillo" href="https://pay.hotmart.com/R108267470I" data-p6-link="libro-checkout" data-p6-text="libro-cta" data-sc-magnet="0.16" target="_blank" rel="noopener">COMPRAR LIBRO + KIT EN HOTMART</a>
+          <p class="price-switch">
+            <a id="p6-region-switch" class="price-switch__link" href="https://payhip.com/b/bIfwL" target="_blank" rel="noopener">¿Estás en Chile? Paga en pesos con Mercado Pago</a>
+          </p>
         </div>
       </div>
+      <script>
+      (function () {
+        var CHILE_TZ = {
+          "America/Santiago": true,
+          "America/Punta_Arenas": true,
+          "Pacific/Easter": true
+        };
+        var VERSIONS = {
+          internacional: {
+            precioActual: "$32 USD",
+            precioAntes: "$42 USD",
+            textoBoton: "COMPRAR LIBRO + KIT EN HOTMART",
+            urlCheckout: "https://pay.hotmart.com/R108267470I",
+            switchTexto: "¿Estás en Chile? Paga en pesos con Mercado Pago",
+            switchHref: "https://payhip.com/b/bIfwL"
+          },
+          chile: {
+            precioActual: "$29.900 CLP",
+            precioAntes: "$39.900 CLP",
+            textoBoton: "COMPRAR LIBRO + KIT CON MERCADO PAGO",
+            urlCheckout: "https://payhip.com/b/bIfwL",
+            switchTexto: "¿No estás en Chile? Paga en dólares en Hotmart",
+            switchHref: "https://pay.hotmart.com/R108267470I"
+          }
+        };
+
+        var elNow = document.querySelector('[data-p6-text="libro-precio-actual"]');
+        var elBefore = document.querySelector('[data-p6-text="libro-precio-antes"]');
+        var elBtn = document.querySelector('[data-p6-link="libro-checkout"]');
+        var elSwitch = document.getElementById("p6-region-switch");
+        if (!elNow || !elBefore || !elBtn || !elSwitch) return;
+
+        var current = "internacional";
+        function applyVersion(version) {
+          var v = VERSIONS[version] || VERSIONS.internacional;
+          current = version === "chile" ? "chile" : "internacional";
+          elNow.textContent = v.precioActual;
+          elBefore.textContent = v.precioAntes;
+          elBtn.textContent = v.textoBoton;
+          elBtn.setAttribute("href", v.urlCheckout);
+          elSwitch.textContent = v.switchTexto;
+          elSwitch.setAttribute("href", v.switchHref);
+          elBtn.setAttribute("data-p6-region", current);
+        }
+
+        var detected = "internacional";
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz && CHILE_TZ[tz]) detected = "chile";
+        } catch (e) {}
+
+        if (detected === "chile") {
+          applyVersion("chile");
+        } else {
+          elBtn.setAttribute("data-p6-region", "internacional");
+        }
+
+        elSwitch.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          applyVersion(current === "chile" ? "internacional" : "chile");
+        });
+
+        window.__p6CheckoutRegionControlled = true;
+      })();
+      </script>
 
       <!-- Autor y Preguntas Frecuentes -->
       <div class="author-faq-grid">
