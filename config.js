@@ -13,8 +13,14 @@ window.P6_HOTMART_CONFIG = {
     urlCheckout: "https://pay.hotmart.com/R108267470I",
     precioActual: "$32 USD",
     precioAntes: "$42 USD",
-    cuposTexto: "Primeras 20 compras · Quedan 19 de 20 cupos",
-    textoBoton: "COMPRAR LIBRO + KIT EN HOTMART"
+    cuposTexto: "",
+    textoBoton: "COMPRAR LIBRO + KIT",
+    chile: {
+      urlCheckout: "https://payhip.com/b/bIfwL",
+      precioActual: "$29.900 CLP",
+      precioAntes: "$39.900 CLP",
+      textoBoton: "COMPRAR LIBRO + KIT"
+    }
   },
 
   // 2. RUTA CERO GRATIS (PDF 21 páginas)

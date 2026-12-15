@@ -1841,7 +1841,7 @@ summary:focus-visible {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 14px;
-  margin: 20px 0 8px;
+  margin: 20px 0 24px;
 }
 
 .price-now {

@@ -405,7 +405,7 @@
         </div>
 
         <div>
-          <p class="etiqueta-mono" style="color:var(--amarillo);">EDICIÓN 2.1 · DESCARGA DIGITAL INMEDIATA EN HOTMART</p>
+          <p class="etiqueta-mono" style="color:var(--amarillo);">EDICIÓN 2.1 · DESCARGA DIGITAL INMEDIATA</p>
           <h2>Lleve Primavera P6 al control real de su obra.</h2>
           <p>Incluye los 2 archivos completos de pago único: el libro digital en PDF (340 páginas, 19 MB, con Ruta Cero integrada y 21 anexos técnicos A a U) más el Kit Excel v5 editable (13 hojas listas para su oficina técnica).</p>
 
@@ -413,12 +413,8 @@
             <span class="price-now" data-p6-text="libro-precio-actual">$32 USD</span>
             <span class="price-before" data-p6-text="libro-precio-antes">$42 USD</span>
           </div>
-          <p class="price-meta" data-p6-text="libro-cupos">Primeras 20 compras · Quedan 19 de 20 cupos</p>
 
-          <a class="p6-btn p6-btn--amarillo" href="https://pay.hotmart.com/R108267470I" data-p6-link="libro-checkout" data-p6-text="libro-cta" data-sc-magnet="0.16" target="_blank" rel="noopener">COMPRAR LIBRO + KIT EN HOTMART</a>
-          <p class="price-switch">
-            <a id="p6-region-switch" class="price-switch__link" href="https://payhip.com/b/bIfwL" target="_blank" rel="noopener">¿Estás en Chile? Paga en pesos con Mercado Pago</a>
-          </p>
+          <a class="p6-btn p6-btn--amarillo" href="https://pay.hotmart.com/R108267470I" data-p6-link="libro-checkout" data-p6-text="libro-cta" data-sc-magnet="0.16" target="_blank" rel="noopener">COMPRAR LIBRO + KIT</a>
         </div>
       </div>
       <script>
@@ -432,38 +428,30 @@
           internacional: {
             precioActual: "$32 USD",
             precioAntes: "$42 USD",
-            textoBoton: "COMPRAR LIBRO + KIT EN HOTMART",
-            urlCheckout: "https://pay.hotmart.com/R108267470I",
-            switchTexto: "¿Estás en Chile? Paga en pesos con Mercado Pago",
-            switchHref: "https://payhip.com/b/bIfwL"
+            textoBoton: "COMPRAR LIBRO + KIT",
+            urlCheckout: "https://pay.hotmart.com/R108267470I"
           },
           chile: {
             precioActual: "$29.900 CLP",
             precioAntes: "$39.900 CLP",
-            textoBoton: "COMPRAR LIBRO + KIT CON MERCADO PAGO",
-            urlCheckout: "https://payhip.com/b/bIfwL",
-            switchTexto: "¿No estás en Chile? Paga en dólares en Hotmart",
-            switchHref: "https://pay.hotmart.com/R108267470I"
+            textoBoton: "COMPRAR LIBRO + KIT",
+            urlCheckout: "https://payhip.com/b/bIfwL"
           }
         };
 
         var elNow = document.querySelector('[data-p6-text="libro-precio-actual"]');
         var elBefore = document.querySelector('[data-p6-text="libro-precio-antes"]');
         var elBtn = document.querySelector('[data-p6-link="libro-checkout"]');
-        var elSwitch = document.getElementById("p6-region-switch");
-        if (!elNow || !elBefore || !elBtn || !elSwitch) return;
+        if (!elNow || !elBefore || !elBtn) return;
 
-        var current = "internacional";
         function applyVersion(version) {
           var v = VERSIONS[version] || VERSIONS.internacional;
-          current = version === "chile" ? "chile" : "internacional";
+          var region = version === "chile" ? "chile" : "internacional";
           elNow.textContent = v.precioActual;
           elBefore.textContent = v.precioAntes;
           elBtn.textContent = v.textoBoton;
           elBtn.setAttribute("href", v.urlCheckout);
-          elSwitch.textContent = v.switchTexto;
-          elSwitch.setAttribute("href", v.switchHref);
-          elBtn.setAttribute("data-p6-region", current);
+          elBtn.setAttribute("data-p6-region", region);
         }
 
         var detected = "internacional";
@@ -472,17 +460,7 @@
           if (tz && CHILE_TZ[tz]) detected = "chile";
         } catch (e) {}
 
-        if (detected === "chile") {
-          applyVersion("chile");
-        } else {
-          elBtn.setAttribute("data-p6-region", "internacional");
-        }
-
-        elSwitch.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          applyVersion(current === "chile" ? "internacional" : "chile");
-        });
-
+        applyVersion(detected);
         window.__p6CheckoutRegionControlled = true;
       })();
       </script>
@@ -498,7 +476,7 @@
 
         <div class="faq-list" aria-label="Preguntas frecuentes" data-sc-in data-sc-stagger="75">
           <details class="faq-item" open>
-            <summary>¿Qué recibe exactamente al comprar en Hotmart?</summary>
+            <summary>¿Qué recibe exactamente al comprar?</summary>
             <p>Acceso inmediato para descargar el libro profesional en PDF (Edición 2.1, 340 páginas, 19 MB) y el archivo editable Kit Excel v5 (.xlsx, 260 KB, 13 hojas). Pago único, sin suscripciones.</p>
           </details>
           <details class="faq-item">
