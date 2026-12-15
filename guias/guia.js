@@ -4,13 +4,26 @@
 (function () {
   "use strict";
 
-  /* 1. Sincronizar enlaces y precio desde ../config.js */
+  /* 1. Sincronizar enlaces y precio desde ../config.js (con detección regional Chile/Internacional) */
   function applySharedConfig() {
     var cfg = window.P6_HOTMART_CONFIG;
     if (!cfg) return;
 
+    var CHILE_TZ = {
+      "America/Santiago": true,
+      "America/Punta_Arenas": true,
+      "Pacific/Easter": true
+    };
+    var isChile = false;
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && CHILE_TZ[tz]) isChile = true;
+    } catch (_) {}
+
+    var libroCfg = (isChile && cfg.libro && cfg.libro.chile) ? cfg.libro.chile : (cfg.libro || {});
+
     var links = {
-      "libro-checkout": cfg.libro && cfg.libro.urlCheckout,
+      "libro-checkout": libroCfg.urlCheckout,
       "instagram": cfg.contacto && cfg.contacto.instagramUrl,
       "email": cfg.contacto && cfg.contacto.email ? "mailto:" + cfg.contacto.email : ""
     };
@@ -18,11 +31,16 @@
     document.querySelectorAll("[data-p6-link]").forEach(function (el) {
       var key = el.getAttribute("data-p6-link");
       if (links[key]) el.setAttribute("href", links[key]);
+      if (key === "libro-checkout") {
+        el.setAttribute("data-p6-region", isChile ? "chile" : "internacional");
+        if (libroCfg.textoBoton) el.textContent = libroCfg.textoBoton;
+      }
     });
 
     var texts = {
-      "libro-precio-actual": cfg.libro && cfg.libro.precioActual,
-      "libro-precio-antes": cfg.libro && cfg.libro.precioAntes,
+      "libro-precio-actual": libroCfg.precioActual,
+      "libro-precio-antes": libroCfg.precioAntes,
+      "libro-cta": libroCfg.textoBoton,
       "contacto-email": cfg.contacto && cfg.contacto.email,
       "contacto-ig": cfg.contacto && cfg.contacto.instagramHandle
     };
