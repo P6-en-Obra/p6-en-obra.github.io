@@ -65,7 +65,7 @@ window.P6_HOTMART_CONFIG = {
   // 4. CONTACTO Y PIE DE PÁGINA
   contacto: {
     email: "contacto.p6enobra@gmail.com",
-    instagramUrl: "https://www.instagram.com/primaverap6enobra/",
-    instagramHandle: "@primaverap6enobra"
+    instagramUrl: "https://www.instagram.com/p6.enobra/",
+    instagramHandle: "@p6.enobra"
   }
 };
